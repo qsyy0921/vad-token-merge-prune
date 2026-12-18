@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物与语义绑定 · DeepStack 四路对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f3b;background:#f2f5f7;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1460px;margin:auto;padding:32px 4vw 60px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,38px);letter-spacing:-.05em}h2{font-size:20px}h3{font-size:15px}
+header,.line,.ctrl{display:flex;align-items:center;flex-wrap:wrap;gap:9px}header,.line{justify-content:space-between}
+header{padding:4px 0 15px}small,.note{color:#58717e;font-size:13px}.brand{color:#006b5a;font-weight:700;font-size:13px;letter-spacing:.1em}
+.panel,article{border:1px solid #dae4e6;background:white;border-radius:14px;padding:18px 20px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid article{min-width:0;margin:0}
+.controls{margin:10px 0}select,button{font:inherit;padding:6px 10px;border-radius:7px;background:#fff;border:1px solid #b9ced1;color:#163e4a;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:#00846b}button:disabled{opacity:.45}.chip{display:inline-block;background:#edf2f4;color:#254458;padding:2px 9px;border-radius:6px;font-size:13px}
+em,strong{font-style:normal;color:#00695c}span.bad,.bad{color:#a24716}
+.picture{position:relative;aspect-ratio:856/480;background:#132e36;overflow:hidden;margin:10px 0;border-radius:8px}
+.picture img,.picture canvas{position:absolute;inset:0;width:100%;height:100%}.table{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}td,th{padding:7px 10px;border-bottom:1px solid #e7edef}td:first-child,th:first-child{text-align:left}th{font-size:13px;font-weight:600;background:#f7f9fa;color:#44616d}tr.chosen{background:#e5f6f2}
+.bars{margin:12px 0;display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+.bar{background:#e8eff2;height:7px;border-radius:5px;margin-top:4px}.bar div{background:#6085ab;height:100%;border-radius:5px}.hot .bar div{background:#00806c}.hot{color:#00695c}
+summary{cursor:pointer;font-weight:650}hr{border:0;border-bottom:1px solid #edf0f2;margin:12px 0}.legend{margin:7px 0 0;font-size:13px;color:#425e6c}
+label{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}input{accent-color:#00846b}
+@media(max-width:850px){main{padding:17px 10px 35px}.panel,article{padding:12px}.bars{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}select{font-size:14px}h2{font-size:18px}}
+</style></head><body><main>
+<header><div><div class="brand">SHANGHAITECH CAMPUS　/　QWEN3-VL-8B</div><h1>跨时间找回同一个人</h1>
+<p class="note">给定稀疏人物框，比较 PMV 和 DeepStack 第 8、16、24 层。主体编号只在本视频内有效。</p></div>
+<div class="chip">7 段视频　·　47 组双帧　·　252 次查询</div></header>
+<section class="panel">
+<div class="line"><h2>跨帧身份匹配</h2>
+<select id="slice" aria-label="统计范围"><option value="all">全部人物</option><option value="actors">只看参与者</option><option value="change">跨不同动作阶段</option><option value="separated">相隔至少 3 组</option></select></div>
+<div class="bars" id="bars"></div><div class="note" id="intro"></div>
+<details><summary>查看匹配方式、区间与连续关联结果</summary><div class="table" id="agg"></div>
+<p class="note">每次用较早框在较晚的同画面候选中找人。首选命中允许不同查询指向同一人，一对一匹配要求各找不同的人。先在视频内平均，再对视频等权平均。差值区间按视频重抽 10,000 次。连续关联按时间顺序更新身份，表内这一列始终用全部 7 段。框、候选人数和观察时刻均已给定。不同时间对反复使用同一人物。</p></details>
+</section>
+<section class="panel">
+<div class="line"><h2>逐次检查身份与选点</h2><div class="ctrl"><button id="prev">上一条</button><span id="pos"></span><button id="next">下一条</button></div></div>
+<div class="ctrl controls">
+<select id="scope" aria-label="视频"></select>
+<select id="filter" aria-label="筛选"><option value="all">全部查询</option><option value="change">跨动作</option><option value="rescue">联合纠正主路</option><option value="loss">联合新增错误</option></select>
+<select id="pick" aria-label="时间和主体"></select>
+<select id="read" aria-label="匹配特征"></select>
+<select id="frame" aria-label="帧"><option value="0">双帧中的第一帧</option><option value="1">双帧中的第二帧</option></select>
+</div>
+<div class="ctrl">
+<select id="policy" aria-label="选点方案"></select>
+<select id="k" aria-label="位置预算"><option value="202">保留 202 / 405</option><option value="101">保留 101 / 405</option></select>
+<label><input type="checkbox" id="mask" checked>显示实际保留位置</label>
+<label><input type="checkbox" id="diff" checked>与 75∶25 比较</label></div>
+<p class="legend">蓝框为查询人，绿框为真实匹配，橙框为错误首选。深色网格未保留，绿色网格为新保留，橙色网格为新移除。</p>
+</section>
+<p id="empty" hidden>未找到符合筛选条件的查询。</p>
+<section class="grid" id="frames">
+<article><div id="left" class="line"></div><div class="picture"><img id="im0" alt="查询双帧中的原图"><canvas id="c0" width="856" height="480"></canvas></div><p id="lmsg"></p></article>
+<article><div id="right" class="line"></div><div class="picture"><img id="im1" alt="检索双帧中的原图"><canvas id="c1" width="856" height="480"></canvas></div><p id="rmsg"></p></article>
+</section>
+<section class="panel" id="inspect"><h2>同画面候选人的相似度</h2><p class="note">使用完整特征计算。切换选点方案只改变图上的保留位置，下表用于检查压缩前身份。加粗数字对应当行首选。D04 是额外标出的对照人物。</p>
+<div class="table" id="scores"></div></section>
+<section class="panel"><div class="line"><h2>压缩后还能认对人吗</h2><span class="chip" id="scopeK"></span></div>
+<div class="table" id="after"></div><p class="note">始终在全部 252 次查询上统计。仅在保留位置上重新聚合特征，空框按失败计。各方案共用稀疏参考框和相同预算。身份匹配成功不等于异常行为识别正确。</p></section>
+</main><script>
+const D=/*DATA*/;
+const $=k=>document.getElementById(k),pct=x=>(100*+x).toFixed(1)+'%',fmt=x=>(+x).toFixed(3);
+const names={position:'位置最近',pmv:'主路 PMV',ds8:'DS 8',ds16:'DS 16',ds24:'DS 24',deepstack:'三路 DS',joint:'四路联合'};
+const pol={mix75:'原 75∶25',frame:'逐帧选点',oracle_pmv:'参考身份 · PMV',oracle_joint:'参考身份 · 四路',shuffle_joint:'打乱身份 · 四路',link_pmv:'自动关联 · PMV',link_joint:'自动关联 · 四路'};
+const lab={fighting:'打斗',falling:'摔倒',running:'跑步',throwing:'抛掷',jumping:'跳跃'};
+function opts(k,o){$(k).replaceChildren(...o.map(([v,t])=>new Option(t,v)))}
+const table=(title,rows)=>'<table><thead><tr>'+title.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+const tr=(cells,on)=>'<tr class="'+(on?'chosen':'')+'">'+cells.map(t=>'<td>'+t+'</td>').join('')+'</tr>';
+function metrics(){
+ const ss=D.slices.filter(q=>q.scope===$('slice').value);
+ $('bars').innerHTML=ss.map(q=>'<div class="'+(q.method==='joint'?'hot':'')+'"><div class="line">'+names[q.method]+'<b>'+pct(q.top1)+'</b></div><div class="bar"><div style="width:'+pct(q.top1)+'"></div></div></div>').join('');
+ $('intro').textContent=ss.length?'首选命中率按视频等权，当前范围含 '+ss[0].videos+' 段、'+ss[0].queries+' 次查询。':'暂无该范围数据。';
+ $('agg').innerHTML=table(['读出','首选命中','一对一','相对 PMV 的差值 [95% 区间]','连续关联 F1'],ss.map(q=>{
+ let t=D.track.find(s=>s.method===q.method);return tr([names[q.method],pct(q.top1),pct(q.one_to_one),q.method==='pmv'?'基准':fmt(q.vs_pmv)+(q.lo===''?'':' ['+fmt(q.lo)+', '+fmt(q.hi)+']'),t?fmt(t.macro_pair_f1):'—'],q.method==='joint')}));
+}
+const arg=a=>a.indexOf(Math.max(...a));
+function redraw(){
+ const k=$('k').value,p=$('policy').value,el=$('pick');
+ $('scopeK').textContent='每组保留 '+k+' 个位置';
+ $('after').innerHTML=table(['方案','主路读取','四路读取','四路相对原方案差值','四路一对一','含空框查询'],Object.entries(pol).map(([m,n])=>{
+ const r=s=>D.masks.find(q=>q.policy===m&&q.k===k&&q.readout===s),a=r('joint');
+ return tr([n,pct(r('pmv').top1),pct(a.top1),fmt(a.vs_mix),pct(a.one_to_one),a.missing],p===m)}));
+ const i=el.selectedIndex,exists=i>=0;
+ $('prev').disabled=i<=0;$('next').disabled=i+1>=el.length;
+ $('pos').textContent=(i+1)+' / '+el.length;$('empty').hidden=exists;
+ for(let id of ['frames','inspect'])$(id).style.display=exists?'':'none';
+ if(!exists)return;
+ const m=$('read').value,q=D.items[+el.value],v=D.videos[q.v],f=+$('frame').value,who=arg(q.scores[m]),g=v.frames[q.u];
+ for(let side=0;side<2;side++){
+  const t=side?q.u:q.t,z=v.frames[t],pick=side?q.j:q.i;
+  $('im'+side).src='data:image/jpeg;base64,'+z.images[f];
+  const ctx=$('c'+side).getContext('2d');ctx.clearRect(0,0,856,480);
+  let a=new Set(v.select[p+k][t]),b=new Set(v.select['mix75'+k][t]),introduced=0;
+  for(let j=0;j<405;j++){
+    const x=a.has(j),y=b.has(j);if(x&&!y)introduced++;
+    if(!$('mask').checked)continue;
+    if($('diff').checked&&x!==y)ctx.fillStyle=x?'rgba(0,239,161,.58)':'rgba(255,119,50,.65)';
+    else if(!x)ctx.fillStyle='rgba(4,14,25,.73)';else continue;
+    ctx.fillRect(j%27*856/27,Math.floor(j/27)*32,856/27+.2,32);
+  }
+  const taken=[];
+  z.actors.forEach((r,h)=>{
+    const [l,t,u,d]=r.boxes[f];
+    ctx.lineWidth=h===pick?3:2;
+    ctx.strokeStyle=h===pick?(side?'#49ffbd':'#53d3ff'):side&&h===who?'#ff8c42':'#e5edf3';
+    ctx.strokeRect(l,t,u-l,d-t);ctx.fillStyle=ctx.strokeStyle;
+    let x=Math.min(806,l),y=Math.max(0,t-25);
+    const collides=(a,b)=>taken.some(([c,d])=>Math.abs(a-c)<52&&Math.abs(b-d)<27);
+    if(collides(x,y)){
+      let candidate=[[u-48,t-25],[l,d+2],[u+3,t-25],[l-51,t-25],[l,t-51]].find(([a,b])=>a>=0&&a<=806&&b>=0&&b<=455&&!collides(a,b));
+      if(candidate)[x,y]=candidate;
+    }
+    taken.push([x,y]);
+    ctx.fillRect(x,y,48,24);ctx.font='bold 18px monospace';ctx.fillStyle='#071829';ctx.fillText(r.id,x+4,y+19);
+  });
+  $(side?'right':'left').innerHTML='<b>'+(side?'候选':'查询')+' · 第 '+z.ns[f]+' 帧</b><small>相对原方案换入 '+introduced+' 个位置</small>';
+ }
+ const tag=a=>a.tags.map(c=>lab[c]||c).join('、')||'该时间没有参考动作';
+ $('lmsg').innerHTML='<b>'+q.actor+'</b>　'+tag(v.frames[q.t].actors[q.i]);
+ $('rmsg').innerHTML=(who===q.j?'<strong>命中 '+q.actor+'</strong>':'<span class="bad">误选 '+g.actors[who].id+'，应为 '+q.actor+'</span>')+'　'+tag(g.actors[q.j]);
+ $('scores').innerHTML=table(['匹配方式',...g.actors.map(r=>r.id+(r.id===q.actor?' · 真值':'')),'首选'],Object.entries(q.scores).map(([n,s])=>{
+ const h=arg(s);
+ return tr([names[n],...s.map((v,i)=>i===h?'<b>'+fmt(v)+'</b>':fmt(v)),h===q.j?'<strong>'+q.actor+'</strong>':'<span class="bad">'+g.actors[h].id+'</span>'],n===m)}))
+}
+function refresh(){
+ const v=$('scope').value,t=$('filter').value;
+ opts('pick',D.items.map((q,i)=>[q,i]).filter(([q,i])=>(!v||q.v===v)&&(t==='all'||q[t])).map(([q,i])=>[i,q.v+'　'+q.actor+'　'+D.videos[q.v].frames[q.t].ns[0]+' → '+D.videos[q.v].frames[q.u].ns[0]]));
+ redraw()
+}
+opts('read',Object.entries(names).slice(1));$('read').value='joint';
+opts('scope',[['','全部 7 段'],...Object.keys(D.videos).map(v=>[v,v])]);
+opts('policy',Object.entries(pol));$('policy').value='link_joint';
+for(let k of ['scope','filter'])$(k).onchange=refresh;
+for(let k of ['read','frame','policy','k','mask','diff','pick'])$(k).onchange=redraw;
+$('slice').onchange=metrics;
+for(let k of ['prev','next'])$(k).onclick=()=>{$('pick').selectedIndex+=(k==='next'?1:-1);redraw()};
+metrics();refresh();
+const sample=D.items.findIndex(q=>q.rescue&&q.actor!=='D04');if(sample>=0){$('pick').value=String(sample);redraw()}
+</script></body></html>

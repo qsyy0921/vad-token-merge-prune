@@ -1,0 +1,758 @@
+{
+  "videos": 107,
+  "frames": 6633,
+  "scored_frames": 6166,
+  "scored_padded": 20,
+  "first_last": true,
+  "stats": [
+    {
+      "video": "01_0014",
+      "source_frames": 265,
+      "source_fps": 24.0,
+      "sampled": 44,
+      "padded": 0
+    },
+    {
+      "video": "01_0015",
+      "source_frames": 433,
+      "source_fps": 24.0,
+      "sampled": 72,
+      "padded": 0
+    },
+    {
+      "video": "01_0016",
+      "source_frames": 337,
+      "source_fps": 24.0,
+      "sampled": 56,
+      "padded": 0
+    },
+    {
+      "video": "01_0025",
+      "source_frames": 601,
+      "source_fps": 24.0,
+      "sampled": 100,
+      "padded": 0
+    },
+    {
+      "video": "01_0026",
+      "source_frames": 505,
+      "source_fps": 24.0,
+      "sampled": 84,
+      "padded": 0
+    },
+    {
+      "video": "01_0027",
+      "source_frames": 409,
+      "source_fps": 24.0,
+      "sampled": 68,
+      "padded": 0
+    },
+    {
+      "video": "01_0028",
+      "source_frames": 457,
+      "source_fps": 24.0,
+      "sampled": 76,
+      "padded": 0
+    },
+    {
+      "video": "01_0029",
+      "source_frames": 313,
+      "source_fps": 24.0,
+      "sampled": 52,
+      "padded": 0
+    },
+    {
+      "video": "01_0030",
+      "source_frames": 409,
+      "source_fps": 24.0,
+      "sampled": 68,
+      "padded": 0
+    },
+    {
+      "video": "01_0051",
+      "source_frames": 337,
+      "source_fps": 24.0,
+      "sampled": 56,
+      "padded": 0
+    },
+    {
+      "video": "01_0052",
+      "source_frames": 337,
+      "source_fps": 24.0,
+      "sampled": 56,
+      "padded": 0
+    },
+    {
+      "video": "01_0053",
+      "source_frames": 457,
+      "source_fps": 24.0,
+      "sampled": 76,
+      "padded": 0
+    },
+    {
+      "video": "01_0054",
+      "source_frames": 577,
+      "source_fps": 24.0,
+      "sampled": 96,
+      "padded": 0
+    },
+    {
+      "video": "01_0055",
+      "source_frames": 313,
+      "source_fps": 24.0,
+      "sampled": 52,
+      "padded": 0
+    },
+    {
+      "video": "01_0056",
+      "source_frames": 529,
+      "source_fps": 24.0,
+      "sampled": 88,
+      "padded": 0
+    },
+    {
+      "video": "01_0063",
+      "source_frames": 193,
+      "source_fps": 24.0,
+      "sampled": 32,
+      "padded": 0
+    },
+    {
+      "video": "01_0064",
+      "source_frames": 289,
+      "source_fps": 24.0,
+      "sampled": 48,
+      "padded": 0
+    },
+    {
+      "video": "01_0073",
+      "source_frames": 289,
+      "source_fps": 24.0,
+      "sampled": 48,
+      "padded": 0
+    },
+    {
+      "video": "01_0076",
+      "source_frames": 265,
+      "source_fps": 24.0,
+      "sampled": 44,
+      "padded": 0
+    },
+    {
+      "video": "01_0129",
+      "source_frames": 241,
+      "source_fps": 24.0,
+      "sampled": 40,
+      "padded": 0
+    },
+    {
+      "video": "01_0130",
+      "source_frames": 337,
+      "source_fps": 24.0,
+      "sampled": 56,
+      "padded": 0
+    },
+    {
+      "video": "01_0131",
+      "source_frames": 289,
+      "source_fps": 24.0,
+      "sampled": 48,
+      "padded": 0
+    },
+    {
+      "video": "01_0132",
+      "source_frames": 265,
+      "source_fps": 24.0,
+      "sampled": 44,
+      "padded": 0
+    },
+    {
+      "video": "01_0133",
+      "source_frames": 217,
+      "source_fps": 24.0,
+      "sampled": 36,
+      "padded": 0
+    },
+    {
+      "video": "01_0134",
+      "source_frames": 433,
+      "source_fps": 24.0,
+      "sampled": 72,
+      "padded": 0
+    },
+    {
+      "video": "01_0135",
+      "source_frames": 409,
+      "source_fps": 24.0,
+      "sampled": 68,
+      "padded": 0
+    },
+    {
+      "video": "01_0136",
+      "source_frames": 529,
+      "source_fps": 24.0,
+      "sampled": 88,
+      "padded": 0
+    },
+    {
+      "video": "01_0138",
+      "source_frames": 313,
+      "source_fps": 24.0,
+      "sampled": 52,
+      "padded": 0
+    },
+    {
+      "video": "01_0139",
+      "source_frames": 217,
+      "source_fps": 24.0,
+      "sampled": 36,
+      "padded": 0
+    },
+    {
+      "video": "01_0140",
+      "source_frames": 241,
+      "source_fps": 24.0,
+      "sampled": 40,
+      "padded": 0
+    },
+    {
+      "video": "01_0141",
+      "source_frames": 313,
+      "source_fps": 24.0,
+      "sampled": 52,
+      "padded": 0
+    },
+    {
+      "video": "01_0162",
+      "source_frames": 193,
+      "source_fps": 24.0,
+      "sampled": 32,
+      "padded": 0
+    },
+    {
+      "video": "01_0163",
+      "source_frames": 265,
+      "source_fps": 24.0,
+      "sampled": 44,
+      "padded": 0
+    },
+    {
+      "video": "01_0177",
+      "source_frames": 317,
+      "source_fps": 24.0,
+      "sampled": 52,
+      "padded": 0
+    },
+    {
+      "video": "02_0128",
+      "source_frames": 457,
+      "source_fps": 25.0,
+      "sampled": 73,
+      "padded": 1
+    },
+    {
+      "video": "02_0161",
+      "source_frames": 337,
+      "source_fps": 25.0,
+      "sampled": 53,
+      "padded": 1
+    },
+    {
+      "video": "02_0164",
+      "source_frames": 361,
+      "source_fps": 25.0,
+      "sampled": 57,
+      "padded": 1
+    },
+    {
+      "video": "03_0031",
+      "source_frames": 529,
+      "source_fps": 25.0,
+      "sampled": 84,
+      "padded": 0
+    },
+    {
+      "video": "03_0032",
+      "source_frames": 409,
+      "source_fps": 25.0,
+      "sampled": 65,
+      "padded": 1
+    },
+    {
+      "video": "03_0033",
+      "source_frames": 313,
+      "source_fps": 25.0,
+      "sampled": 50,
+      "padded": 0
+    },
+    {
+      "video": "03_0035",
+      "source_frames": 385,
+      "source_fps": 25.0,
+      "sampled": 61,
+      "padded": 1
+    },
+    {
+      "video": "03_0036",
+      "source_frames": 457,
+      "source_fps": 25.0,
+      "sampled": 73,
+      "padded": 1
+    },
+    {
+      "video": "03_0039",
+      "source_frames": 481,
+      "source_fps": 25.0,
+      "sampled": 76,
+      "padded": 0
+    },
+    {
+      "video": "03_0041",
+      "source_frames": 457,
+      "source_fps": 25.0,
+      "sampled": 73,
+      "padded": 1
+    },
+    {
+      "video": "03_0059",
+      "source_frames": 433,
+      "source_fps": 25.0,
+      "sampled": 69,
+      "padded": 1
+    },
+    {
+      "video": "03_0060",
+      "source_frames": 385,
+      "source_fps": 25.0,
+      "sampled": 61,
+      "padded": 1
+    },
+    {
+      "video": "03_0061",
+      "source_frames": 241,
+      "source_fps": 25.0,
+      "sampled": 38,
+      "padded": 0
+    },
+    {
+      "video": "04_0001",
+      "source_frames": 553,
+      "source_fps": 25.0,
+      "sampled": 88,
+      "padded": 0
+    },
+    {
+      "video": "04_0003",
+      "source_frames": 937,
+      "source_fps": 25.0,
+      "sampled": 149,
+      "padded": 1
+    },
+    {
+      "video": "04_0004",
+      "source_frames": 865,
+      "source_fps": 25.0,
+      "sampled": 138,
+      "padded": 0
+    },
+    {
+      "video": "04_0010",
+      "source_frames": 505,
+      "source_fps": 25.0,
+      "sampled": 80,
+      "padded": 0
+    },
+    {
+      "video": "04_0011",
+      "source_frames": 313,
+      "source_fps": 25.0,
+      "sampled": 50,
+      "padded": 0
+    },
+    {
+      "video": "04_0012",
+      "source_frames": 361,
+      "source_fps": 25.0,
+      "sampled": 57,
+      "padded": 1
+    },
+    {
+      "video": "04_0013",
+      "source_frames": 361,
+      "source_fps": 25.0,
+      "sampled": 57,
+      "padded": 1
+    },
+    {
+      "video": "04_0046",
+      "source_frames": 529,
+      "source_fps": 25.0,
+      "sampled": 84,
+      "padded": 0
+    },
+    {
+      "video": "04_0050",
+      "source_frames": 337,
+      "source_fps": 25.0,
+      "sampled": 53,
+      "padded": 1
+    },
+    {
+      "video": "05_0017",
+      "source_frames": 433,
+      "source_fps": 24.0,
+      "sampled": 72,
+      "padded": 0
+    },
+    {
+      "video": "05_0018",
+      "source_frames": 481,
+      "source_fps": 24.0,
+      "sampled": 80,
+      "padded": 0
+    },
+    {
+      "video": "05_0019",
+      "source_frames": 649,
+      "source_fps": 24.0,
+      "sampled": 108,
+      "padded": 0
+    },
+    {
+      "video": "05_0020",
+      "source_frames": 649,
+      "source_fps": 24.0,
+      "sampled": 108,
+      "padded": 0
+    },
+    {
+      "video": "05_0021",
+      "source_frames": 409,
+      "source_fps": 24.0,
+      "sampled": 68,
+      "padded": 0
+    },
+    {
+      "video": "05_0022",
+      "source_frames": 337,
+      "source_fps": 24.0,
+      "sampled": 56,
+      "padded": 0
+    },
+    {
+      "video": "05_0023",
+      "source_frames": 769,
+      "source_fps": 24.0,
+      "sampled": 128,
+      "padded": 0
+    },
+    {
+      "video": "05_0024",
+      "source_frames": 433,
+      "source_fps": 24.0,
+      "sampled": 72,
+      "padded": 0
+    },
+    {
+      "video": "06_0144",
+      "source_frames": 241,
+      "source_fps": 24.0,
+      "sampled": 40,
+      "padded": 0
+    },
+    {
+      "video": "06_0145",
+      "source_frames": 217,
+      "source_fps": 24.0,
+      "sampled": 36,
+      "padded": 0
+    },
+    {
+      "video": "06_0147",
+      "source_frames": 265,
+      "source_fps": 24.0,
+      "sampled": 44,
+      "padded": 0
+    },
+    {
+      "video": "06_0150",
+      "source_frames": 265,
+      "source_fps": 24.0,
+      "sampled": 44,
+      "padded": 0
+    },
+    {
+      "video": "06_0153",
+      "source_frames": 217,
+      "source_fps": 24.0,
+      "sampled": 36,
+      "padded": 0
+    },
+    {
+      "video": "06_0155",
+      "source_frames": 265,
+      "source_fps": 24.0,
+      "sampled": 44,
+      "padded": 0
+    },
+    {
+      "video": "07_0005",
+      "source_frames": 409,
+      "source_fps": 25.0,
+      "sampled": 65,
+      "padded": 1
+    },
+    {
+      "video": "07_0006",
+      "source_frames": 385,
+      "source_fps": 25.0,
+      "sampled": 61,
+      "padded": 1
+    },
+    {
+      "video": "07_0007",
+      "source_frames": 481,
+      "source_fps": 25.0,
+      "sampled": 76,
+      "padded": 0
+    },
+    {
+      "video": "07_0008",
+      "source_frames": 457,
+      "source_fps": 25.0,
+      "sampled": 73,
+      "padded": 1
+    },
+    {
+      "video": "07_0009",
+      "source_frames": 313,
+      "source_fps": 25.0,
+      "sampled": 50,
+      "padded": 0
+    },
+    {
+      "video": "07_0047",
+      "source_frames": 601,
+      "source_fps": 25.0,
+      "sampled": 96,
+      "padded": 0
+    },
+    {
+      "video": "07_0048",
+      "source_frames": 241,
+      "source_fps": 25.0,
+      "sampled": 38,
+      "padded": 0
+    },
+    {
+      "video": "07_0049",
+      "source_frames": 481,
+      "source_fps": 25.0,
+      "sampled": 76,
+      "padded": 0
+    },
+    {
+      "video": "08_0044",
+      "source_frames": 313,
+      "source_fps": 24.0,
+      "sampled": 52,
+      "padded": 0
+    },
+    {
+      "video": "08_0058",
+      "source_frames": 337,
+      "source_fps": 24.0,
+      "sampled": 56,
+      "padded": 0
+    },
+    {
+      "video": "08_0077",
+      "source_frames": 457,
+      "source_fps": 24.0,
+      "sampled": 76,
+      "padded": 0
+    },
+    {
+      "video": "08_0078",
+      "source_frames": 217,
+      "source_fps": 24.0,
+      "sampled": 36,
+      "padded": 0
+    },
+    {
+      "video": "08_0079",
+      "source_frames": 241,
+      "source_fps": 24.0,
+      "sampled": 40,
+      "padded": 0
+    },
+    {
+      "video": "08_0080",
+      "source_frames": 289,
+      "source_fps": 24.0,
+      "sampled": 48,
+      "padded": 0
+    },
+    {
+      "video": "08_0156",
+      "source_frames": 337,
+      "source_fps": 24.0,
+      "sampled": 56,
+      "padded": 0
+    },
+    {
+      "video": "08_0157",
+      "source_frames": 313,
+      "source_fps": 24.0,
+      "sampled": 52,
+      "padded": 0
+    },
+    {
+      "video": "08_0158",
+      "source_frames": 337,
+      "source_fps": 24.0,
+      "sampled": 56,
+      "padded": 0
+    },
+    {
+      "video": "08_0159",
+      "source_frames": 265,
+      "source_fps": 24.0,
+      "sampled": 44,
+      "padded": 0
+    },
+    {
+      "video": "08_0178",
+      "source_frames": 265,
+      "source_fps": 24.0,
+      "sampled": 44,
+      "padded": 0
+    },
+    {
+      "video": "08_0179",
+      "source_frames": 337,
+      "source_fps": 24.0,
+      "sampled": 56,
+      "padded": 0
+    },
+    {
+      "video": "09_0057",
+      "source_frames": 361,
+      "source_fps": 25.0,
+      "sampled": 57,
+      "padded": 1
+    },
+    {
+      "video": "10_0037",
+      "source_frames": 433,
+      "source_fps": 25.0,
+      "sampled": 69,
+      "padded": 1
+    },
+    {
+      "video": "10_0038",
+      "source_frames": 241,
+      "source_fps": 25.0,
+      "sampled": 38,
+      "padded": 0
+    },
+    {
+      "video": "10_0042",
+      "source_frames": 433,
+      "source_fps": 25.0,
+      "sampled": 69,
+      "padded": 1
+    },
+    {
+      "video": "10_0074",
+      "source_frames": 601,
+      "source_fps": 25.0,
+      "sampled": 96,
+      "padded": 0
+    },
+    {
+      "video": "10_0075",
+      "source_frames": 505,
+      "source_fps": 25.0,
+      "sampled": 80,
+      "padded": 0
+    },
+    {
+      "video": "11_0176",
+      "source_frames": 337,
+      "source_fps": 25.0,
+      "sampled": 53,
+      "padded": 1
+    },
+    {
+      "video": "12_0142",
+      "source_frames": 601,
+      "source_fps": 25.0,
+      "sampled": 96,
+      "padded": 0
+    },
+    {
+      "video": "12_0143",
+      "source_frames": 265,
+      "source_fps": 25.0,
+      "sampled": 42,
+      "padded": 0
+    },
+    {
+      "video": "12_0148",
+      "source_frames": 313,
+      "source_fps": 25.0,
+      "sampled": 50,
+      "padded": 0
+    },
+    {
+      "video": "12_0149",
+      "source_frames": 241,
+      "source_fps": 25.0,
+      "sampled": 38,
+      "padded": 0
+    },
+    {
+      "video": "12_0151",
+      "source_frames": 289,
+      "source_fps": 25.0,
+      "sampled": 46,
+      "padded": 0
+    },
+    {
+      "video": "12_0152",
+      "source_frames": 361,
+      "source_fps": 25.0,
+      "sampled": 57,
+      "padded": 1
+    },
+    {
+      "video": "12_0154",
+      "source_frames": 385,
+      "source_fps": 25.0,
+      "sampled": 61,
+      "padded": 1
+    },
+    {
+      "video": "12_0173",
+      "source_frames": 217,
+      "source_fps": 25.0,
+      "sampled": 34,
+      "padded": 0
+    },
+    {
+      "video": "12_0174",
+      "source_frames": 337,
+      "source_fps": 25.0,
+      "sampled": 53,
+      "padded": 1
+    },
+    {
+      "video": "12_0175",
+      "source_frames": 265,
+      "source_fps": 25.0,
+      "sampled": 42,
+      "padded": 0
+    }
+  ]
+}

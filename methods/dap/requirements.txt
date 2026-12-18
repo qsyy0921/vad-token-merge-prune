@@ -1,0 +1,9 @@
+# Reference CUDA 13 environment uses system torch and torchvision
+torch==2.12.1
+torchvision==0.27.1
+transformers==4.57.1
+tokenizers==0.22.2
+accelerate==1.16.0
+safetensors==0.8.0
+pillow==12.2.0
+numpy==2.4.4

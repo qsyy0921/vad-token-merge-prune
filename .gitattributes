@@ -1,0 +1,4 @@
+# The saved inference signatures use the SHA-256 of the source bytes.
+/experiments/*/infer.py text eol=lf
+/experiments/*/prompt*.txt text eol=lf
+*.sh text eol=lf

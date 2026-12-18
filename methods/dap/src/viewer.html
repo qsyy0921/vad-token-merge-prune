@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>DaP · 校园视频语义定位</title>
+<style>
+*{box-sizing:border-box}body{background:#0e1721;color:#e5ebef;margin:0;font:15px/1.6 'Segoe UI','Microsoft YaHei',sans-serif}main{margin:0 auto;padding:34px;max-width:1600px}
+h1{font-size:28px;line-height:1.3;margin:7px 0}p{margin:6px 0 12px;color:#b2c5d4}small{color:#6fdbc4}
+.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+nav{display:flex;gap:13px;align-items:end;flex-wrap:wrap;margin:22px 0;padding:18px;background:#172638;border-radius:10px}
+select,button{background:#23374c;border:1px solid #3b556d;border-radius:6px;color:#f4f8fc;padding:9px 12px;font:inherit;cursor:pointer;max-width:100%}
+button:hover{background:#35485d}label{display:block;font-size:13px;color:#b8ccdd}select{font-size:14px;display:block;margin-top:4px}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:8px 0}
+canvas{display:block;width:100%;background:#182637;cursor:crosshair;border-radius:6px}
+figure{margin:0}figcaption{font-size:13px;margin:7px 0;color:#a6bed4}
+strong{color:#65ddc1}aside{border:1px solid #294259;border-radius:8px;padding:18px;margin:18px 0}
+#cell{font:15px Consolas,monospace;color:#ffca77}footer{color:#96adbd;font-size:13px}
+@media(max-width:850px){main{padding:15px}.twins{grid-template-columns:1fr}nav{padding:10px}h1{font-size:24px}}
+</style>
+<main><small>SHANGHAITECH CAMPUS　/　QWEN3-VL-8B　/　POST-MERGER</small>
+<h1>双帧语义响应</h1>
+<p>选取留出视频中的同一对采样帧，查看 12 个方向在不同网格上的响应。暖色格子表示当前语义排名靠前的位置。</p>
+<nav><label>人物帧对<select id="item"></select></label><label>语义方向<select id="concept"></select></label>
+<label>输入尺寸<select id="res"><option value="27">864 × 480</option><option value="36">1152 × 640</option><option value="54">1728 × 960</option></select></label>
+<label>高分范围<select id="rate"><option value="0.05">前 5%</option><option value="0.1">前 10%</option><option value="0.25">前 25%</option><option value="0.01">前 1%</option><option value="0">仅看原图</option></select></label>
+<label><input type="checkbox" id="boxes" checked> 标注框</label><label><input type="checkbox" id="grid"> 网格</label><button id="prev">上一对</button><button id="next">下一对</button></nav>
+<div class="bar between"><strong id="where"></strong><span id="meta"></span></div>
+<div class="twins"><figure><canvas id="a" width="1712" height="960"></canvas><figcaption id="fa"></figcaption></figure>
+<figure><canvas id="b" width="1712" height="960"></canvas><figcaption id="fb"></figcaption></figure></div>
+<aside><div class="bar between"><span id="qa"></span><span id="cell">将鼠标移到网格上读取原始分数</span></div></aside>
+<footer>同一 PMV 网格同时对应两帧，白点标记最高分。青框为目视标注，青色虚线为派生的姿态或关系窗口。无该语义的框时仅显示响应。图中列出 AI 初标值与候选筛选状态。分数表示方向投影，不能当作概率或跨语义直接比较。示例按预先指定的案例和各折首条正例选取，全量指标见 CSV。</footer></main>
+<script>
+const data=PAYLOAD_HERE;
+const $=k=>document.getElementById(k),ids=Object.keys(data.names);
+data.items.forEach((r,n)=>$('item').add(new Option(r.k+'  ·  '+r.v+'  '+r.subject,n)));
+ids.forEach(c=>$('concept').add(new Option(c+' · '+data.names[c],c)));
+const arr=(s,T)=>new T(Uint8Array.from(atob(s),v=>v.charCodeAt(0)).buffer);
+let current,ims,gen=0;
+function start(){
+ const r=data.items[+$('item').value];$('concept').value=r.focus;const token=++gen;
+ ims=r.frames.map(f=>{let i=new Image();i.onload=()=>{if(token===gen)draw()};i.src='data:image/jpeg;base64,'+f.image;return i});
+ draw()
+}
+function draw(){
+ const r=data.items[+$('item').value],m=r.maps[$('res').value],c=$('concept').value,j=ids.indexOf(c);
+ const N=m.w*m.h,w=1712/m.w,h=960/m.h,top=Math.round(N*+$('rate').value);
+ const ranks=arr(m.ranks,Uint16Array).subarray(j*N,(j+1)*N),values=arr(m.values,Float32Array).subarray(j*N,(j+1)*N);
+ current={ranks,values,m};$('where').textContent=r.v+'　'+r.subject+'　留出 '+r.fold+' 组';
+ $('meta').textContent=m.w+' × '+m.h+' 网格　共 '+N+' 个视觉 Token　高亮 '+top+' 个';
+ $('qa').textContent=c+' '+data.names[c]+'　初标 '+r.labels[c]+'　'+(r.eligible.includes(c)?'保守表含此项':'未纳入此项的保守候选');
+ for(let i=0;i<2;i++){
+  const f=r.frames[i],k=i?'b':'a',ctx=$(k).getContext('2d');
+  $('f'+k).textContent='原帧 '+f.frame+'　·　'+(f.boxes[c]?'区域 '+f.boxes[c].join(', '):'无此项区域框');
+  if(!ims[i]?.naturalWidth)continue;
+  ctx.drawImage(ims[i],0,0,1712,960);
+  if(top){ctx.fillStyle='rgba(0,9,27,.20)';ctx.fillRect(0,0,1712,960)}
+  for(let t=0;t<N;t++){
+   const x=t%m.w*w,y=Math.floor(t/m.w)*h;
+   if(ranks[t]<top){let a=1-ranks[t]/top;ctx.fillStyle='rgba(255,'+Math.round(204-144*a)+',26,'+(.23+.48*a)+')';ctx.fillRect(x,y,w,h)}
+   if($('grid').checked){ctx.lineWidth=1;ctx.strokeStyle='#c2e7ff44';ctx.strokeRect(x,y,w,h)}
+   if(!ranks[t]&&top){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+w/2,y+h/2,7,0,7);ctx.fill()}
+  }
+  if($('boxes').checked&&f.boxes[c]){let [x,y,u,v]=f.boxes[c];ctx.save();ctx.lineWidth=4;ctx.strokeStyle='#31ffd3';if(c[0]=='R'||c[0]=='S')ctx.setLineDash([14,7]);ctx.strokeRect(x*2,y*2,(u-x)*2,(v-y)*2);ctx.restore()}
+ }
+ $('cell').textContent='峰值 '+Math.max(...values).toFixed(4)+'　移动鼠标可查看单格';
+}
+$('item').onchange=start;
+for(const id of ['concept','rate','res','boxes','grid'])$(id).onchange=draw;
+for(const [id,d]of [['prev',-1],['next',1]])$(id).onclick=()=>{$('item').value=(+$('item').value+d+data.items.length)%data.items.length;start()};
+for(let k of ['a','b'])$(k).onmousemove=e=>{
+ const r=$(k).getBoundingClientRect(),{m,ranks,values}=current;
+ const x=Math.min(m.w-1,Math.floor((e.clientX-r.left)*m.w/r.width)),y=Math.min(m.h-1,Math.floor((e.clientY-r.top)*m.h/r.height)),i=y*m.w+x;
+ if(values[i]!==undefined)$('cell').textContent='列 '+x+'  行 '+y+'　排名 '+(1+ranks[i])+' / '+ranks.length+'　得分 '+values[i].toFixed(5)
+};
+start()
+</script></html>

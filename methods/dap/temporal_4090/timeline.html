@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>事件证据与 Token 预算 · ShanghaiTech</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f6;color:#182b3a;margin:0;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1320px;margin:0 auto;padding:28px clamp(12px,3vw,42px) 58px}header,.row,.title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.title{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,34px);line-height:1.35;letter-spacing:-.04em}h2{font-size:19px}h3{font-size:15px}.small,small,summary{color:#53697a;font-size:13px}
+header{margin-bottom:18px}.brand{font-weight:750;font-size:11px;color:#126c68;letter-spacing:.14em}.tag{font-size:13px;padding:5px 11px;background:#dbefeb;color:#00635d;border-radius:6px}
+section{margin:15px 0;padding:18px 22px;background:white;border:1px solid #dce3e7;border-radius:14px}
+.title{margin-bottom:12px}.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px;color:#526771;margin:12px 0 6px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px}
+button,select{font:inherit;border:1px solid #bdcbd2;background:white;border-radius:7px;padding:6px 10px;color:#193344;cursor:pointer;max-width:100%}
+button[aria-pressed=true],button:hover{background:#0f595c;border-color:#0f595c;color:white}input{accent-color:#087e79}
+label{display:flex;gap:7px;align-items:center}.hint{background:#f2f8f8;border-left:3px solid #0c9087;padding:10px 14px;margin-top:10px;border-radius:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.kpis div{background:#f1f6f7;padding:10px 14px;border-radius:9px;display:flex;flex-direction:column}
+.kpis b{font-size:23px;font-weight:640;color:#163846}.kpis span{font-size:12px;color:#4e6875}
+#plot{display:block;width:100%;height:253px;cursor:crosshair}.strip{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.strip input{flex:1;min-width:130px}
+.frame{background:#142e3d;border-radius:10px;overflow:hidden;color:#fff}.frame p{padding:8px 13px;display:flex;justify-content:space-between;align-items:center}
+.frame canvas{width:100%;display:block;height:auto;aspect-ratio:856/480}.actor{padding:10px 0;border-top:1px solid #dce7eb;overflow-wrap:anywhere}
+.actor strong{display:block;margin:4px 0}.marker{color:#755916;font-size:12px;margin-right:9px}
+.lab{display:inline-block;margin:3px 6px 3px 0;color:#164953;font-size:12px;padding:2px 8px;background:#dfedef;border-radius:5px}
+.output{margin-top:12px;background:#f6f8fa;border-radius:10px;padding:14px}summary{cursor:pointer}.note{color:#53697a;font-size:13px;margin-top:10px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid #edf1f3;padding:7px 10px}
+td:first-child,th:first-child{text-align:left}thead{font-size:12px;color:#526878;background:#f3f6f8}
+tr.live{background:#e8f6f3}tr.base{background:#fcf1df}.scroll{overflow-x:auto}td.f1{background:linear-gradient(to right,#c6e7e1 var(--w),transparent var(--w));background-origin:content-box}
+@media(max-width:760px){section{padding:13px}.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpis div{padding:7px 10px}.kpis b{font-size:20px}.tag{display:none}.title,.row{gap:8px}.legend{gap:7px;font-size:12px}label{flex-wrap:wrap}}
+</style></head>
+<body><main>
+<header><div><div class="brand">SHANGHAITECH CAMPUS　/　QWEN3-VL-8B　/　4090</div><h1>事件证据与 Token 预算</h1><p class="small">100 段视频的时序诊断 · 7 段多行为视频的 V5 整片检测 · 无参考框选点</p></div><span class="tag">PMV × DeepStack</span></header>
+<section>
+<div class="title"><h2>每段视频的预算怎样分配</h2><div class="row"><label>视频 <select id="clip"></select></label><button id="k101">平均 101</button><button id="k202">平均 202</button></div></div>
+<div class="row"><label>对照 <select id="a"></select></label><label>实验 <select id="b"></select></label><label>查找动作 <select id="cls"></select></label></div>
+<div class="kpis" id="kpis"></div>
+<div class="legend"><span><i style="background:#f4dfb7"></i>所查动作参考区间</span><span><i style="background:#a67126"></i>对照预算</span><span><i style="background:#148c82"></i>实验预算</span><span><i style="background:#7463b4"></i>所查动作分数</span><span><i style="background:#49617a"></i>自动时段分数</span></div>
+<canvas id="plot"></canvas><div class="strip"><button id="prev" aria-label="上一组">‹</button><input id="scrub" type="range" min="0" step="1" value="0" aria-label="选择双帧"><button id="next" aria-label="下一组">›</button><b id="position"></b></div>
+<div id="current" class="hint"></div><p class="note">点击图表查看某组帧。上图为实际保留位置，下图为显示时分别归一化的分数。切换动作只改变参考高亮与紫线，算法不会接收所查类别或参考区间。星号标出补充实验。</p>
+</section>
+<section id="inspect">
+<div class="title"><h2>同一帧上的选点与整片预测</h2><div class="row"><label><input type="checkbox" id="dark" checked>压暗丢弃区域</label><label><input type="checkbox" id="diff" checked>标出差异</label></div></div>
+<div class="grid"><div class="frame"><p id="fa"></p><canvas id="ca" width="856" height="480"></canvas></div><div class="frame"><p id="fb"></p><canvas id="cb" width="856" height="480"></canvas></div></div>
+<div class="legend"><span><i style="background:#ffb448"></i>仅左侧保留</span><span><i style="background:#18ddd0"></i>仅右侧保留</span><span id="same"></span></div>
+<div class="hint" id="ref"></div>
+<div class="grid"><div class="output" id="pa"></div><div class="output" id="pb"></div></div>
+<p class="note">图中展示每组第一帧。两帧共享 27 × 15 个位置，四路特征同步保留。下方的回答来自整段视频，与当前选中的帧号无关。身份核对仅用于计分。</p>
+</section>
+<section id="other" hidden><h3>这段视频只做了选点和时序评测</h3><p>选择列表前 7 段视频之一，可以查看逐帧选点与 V5 输出。</p></section>
+<section><div class="title"><h2>整组对照</h2><small>整片检测按 7 段合并计数</small></div>
+<div class="scroll"><table><thead><tr><th>方法</th><th>异常像素覆盖 · 100 段</th><th>类别 F1</th><th>严格对象行为 F1</th><th>同一条完整绑定</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="note">异常像素覆盖按视频等权。完整绑定要求同一条输出严格对应目标人物且标签集完全一致。7 段视频包含 10 位多行为参与者。小样本结果仅用于比较方案。</p></section>
+</main><script id="archive" type="application/json">__DATA__</script><script>
+'use strict';
+const $=x=>document.getElementById(x),data=JSON.parse($('archive').textContent);
+const names={base:'等额 75∶25',change:'变化调时',temporal:'语义调时',shift:'预算错时',local:'局部重选',joint:'调时与局部重选',link:'沿 PMV 对应传播',broken:'打乱对应',motionloc:'变化选点 *',semloc:'纯语义选点 *',spatialshift:'空间错位 *',motionboth:'变化调时与选点 *',motmatched:'语义调时 · 变化选点 *',semmatched:'语义调时 · 纯语义选点 *'};
+const zh={bicycle:'骑自行车',running:'跑步',skateboarding:'滑滑板',jumping:'跳跃',car:'汽车行驶',fighting:'打斗',motorcycle:'骑摩托车',falling:'摔倒',throwing:'抛掷',stroller:'推婴儿车',hand_truck:'手推货车'};
+const keys=Object.keys(data.cues),opt=(k,t)=>'<option value="'+k+'">'+t+'</option>',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const labs=x=>x.map(t=>'<span class="lab">'+esc(zh[t]||t)+'</span>').join('')||'无',pct=x=>x==null?'—':(100*x).toFixed(1)+'%';
+const videos=Object.keys(data.videos);$('clip').innerHTML=videos.map(v=>opt(v,v+(data.demo.includes(v)?' · V5':''))).join('');
+$('a').innerHTML=$('b').innerHTML=Object.entries(names).filter(([m])=>m+'_101'in data.metrics).map(x=>opt(...x)).join('');
+$('cls').innerHTML=keys.map(x=>opt(x,zh[x])).join('');
+$('a').value='base';$('b').value='joint';$('clip').value='03_0033';
+let k=101,t=0,version=0;
+const vid=()=>data.videos[$('clip').value],key=id=>$(id).value+'_'+k, n=()=>vid().ns.length/2;
+function pick(){
+  const v=vid();$('cls').value=v.ev[0][2];$('scrub').max=n()-1;
+  const start=v.ev[0][0]; t=Math.max(0,Math.floor(v.ns.findIndex(x=>x>=start)/2));update();
+}
+function intersects(i,v,c){return v.ev.some(([l,r,tag])=>tag===c&&v.ns.slice(i*2,i*2+2).some(x=>l<=x&&x<=r))}
+function plot(){
+ const el=$('plot'),w=el.clientWidth,h=el.clientHeight,ratio=window.devicePixelRatio||1;
+ el.width=Math.round(w*ratio);el.height=Math.round(h*ratio);const c=el.getContext('2d');c.scale(ratio,ratio);
+ const q=vid(),num=n(),cls=$('cls').value,j=keys.indexOf(cls),dx=(w-54)/num,x=i=>44+dx*(i+.5);
+ c.font="12px system-ui";c.textAlign='right';
+ for(let i=0;i<num;i++)if(intersects(i,q,cls)){c.fillStyle='#f9e9c9';c.fillRect(x(i)-dx/2,8,dx+.3,h-27)}
+ c.fillStyle='#e4f4f1';c.fillRect(x(t)-dx/2,8,dx,h-27);
+ const max=k===101?160:320;
+ function grid(y,text){c.fillStyle='#526876';c.fillText(text,38,y+4);c.beginPath();c.strokeStyle='#d7e1e4';c.moveTo(44,y);c.lineTo(w-10,y);c.stroke()}
+ grid(12,max);grid(124-k/max*112,k);grid(124,'0');grid(154,'高');grid(226,'低');
+ function line(a,color,base,height,limit,low=0,step=false){
+   const y=v=>base-(v-low)/Math.max(limit-low,1e-7)*height;
+   c.strokeStyle=color;c.lineWidth=2;c.beginPath();
+   a.forEach((v,i)=>{if(step){c.lineTo(x(i)-dx/2,y(v));c.lineTo(x(i)+dx/2,y(v))}else c.lineTo(x(i),y(v))});
+   c.stroke();c.fillStyle=color;c.beginPath();c.arc(x(t),y(a[t]),3.6,0,2*Math.PI);c.fill()
+ }
+ line(q.quota[key('a')],'#a67126',124,112,max,0,true);line(q.quota[key('b')],'#128a80',124,112,max,0,true);
+ const a=q.sem.map(z=>z[j]);line(a,'#7959bc',226,72,Math.max(...a),Math.min(...a));
+ line(q.signal,'#465c70',226,72,Math.max(...q.signal),Math.min(...q.signal));
+ c.setLineDash([3,3]);c.lineWidth=1;c.strokeStyle='#203e4b';c.beginPath();c.moveTo(x(t),7);c.lineTo(x(t),230);c.stroke();
+ c.fillStyle='#425b72';c.textAlign='center';let count=Math.max(2,Math.min(9,Math.floor(w/78)));
+ for(let i=0;i<count;i++){const j=Math.round(i*(num-1)/(count-1));c.fillText(q.ns[2*j],Math.min(x(j),w-18),246)}
+}
+function draw(id,img,z,alt,color){
+ const ctx=$(id).getContext('2d');ctx.drawImage(img,0,0,856,480);
+ for(let i=0;i<405;i++){
+   const x=(i%27)*856/27,y=32*Math.floor(i/27),w=856/27;
+   if($('dark').checked&&!z[i]){ctx.fillStyle='rgba(7,19,31,.68)';ctx.fillRect(x,y,w+.25,32)}
+   if($('diff').checked&&z[i]&&!alt[i]){
+      ctx.fillStyle=color+'77';ctx.fillRect(x,y,w,32);ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.strokeRect(x+1,y+1,w-2,30)
+   }
+ }
+}
+function picture(){
+ const v=vid(),token=++version;
+ if(!v.masks)return;
+ const bits=k=>{const b=atob(v.masks[k][t]);return Array.from({length:405},(_,j)=>(b.charCodeAt(j>>3)>>(j%8))&1)};
+ const a=bits(key('a')),b=bits(key('b')),img=new Image();
+ const common=a.filter((x,i)=>x&&b[i]).length,an=v.quota[key('a')][t],bn=v.quota[key('b')][t];
+ $('same').textContent='共同 '+common+'　左侧独有 '+(an-common)+'　右侧独有 '+(bn-common);
+ $('fa').innerHTML='<b>'+names[$('a').value]+'</b>'+an+' / 405';
+ $('fb').innerHTML='<b>'+names[$('b').value]+'</b>'+bn+' / 405';
+ img.onload=()=>{if(token===version){draw('ca',img,a,b,'#ffb448');draw('cb',img,b,a,'#18ddd0')}};
+ img.src='data:image/jpeg;base64,'+v.thumb[t]
+}
+function card(r,m){
+ let s='<h3>'+names[m]+'</h3>'+labs(r.labels);
+ if(!r.valid)return s+'<p>回答被截断，无法计入命中。</p>';
+ for(const [g,d,acts,detail,reason] of r.people){
+    const rank=g==='-'?'未匹配':g[0]==='?'?'可能 '+g.slice(1):'严格 '+g;
+    s+='<div class="actor"><span class="marker">'+esc(rank)+'</span>'+labs(acts)+'<strong>'+esc(d)+'</strong><p>'+esc(detail)+'</p><details><summary>查看判断依据</summary>'+esc(reason)+'</details></div>';
+ }
+ return s
+}
+function tick(){
+  const v=vid(),i=$('cls').value,active=keys.filter(c=>intersects(t,v,c));
+  $('scrub').value=t;
+  $('position').textContent=(t+1)+' / '+n()+' 组　帧 '+v.ns.slice(2*t,2*t+2).join('、');
+  $('current').innerHTML='当前参考动作　'+labs(active)+'　对照保留 <b>'+v.quota[key('a')][t]+'</b>　实验保留 <b>'+v.quota[key('b')][t]+'</b>　<span class="small">所查动作组合　'+esc(data.cues[i])+'</span>';
+  plot();picture()
+}
+function update(){
+  const v=vid(),q=v.quota[key('b')],A=v.quota[key('a')],a=key('a'),b=key('b');
+  $('k101').setAttribute('aria-pressed',k===101);$('k202').setAttribute('aria-pressed',k===202);
+  const sum=z=>z.reduce((a,b)=>a+b,0);
+  const periods=q.filter((_,i)=>intersects(i,v,$('cls').value));
+  const facts=[['总预算 · 两组一致',sum(q).toLocaleString()],['视觉位置保留率',pct(sum(q)/(405*n()))],['实验每组最少与最多',Math.min(...q)+' – '+Math.max(...q)],['所查动作时段平均预算',periods.length?(sum(periods)/periods.length).toFixed(1):'无对应标注']];
+  $('kpis').innerHTML=facts.map(([s,x])=>'<div><span>'+s+'</span><b>'+x+'</b></div>').join('');
+  $('inspect').hidden=!v.answers;$('other').hidden=!!v.answers;
+  if(v.answers){
+    $('ref').innerHTML=Object.entries(v.ref).map(([sid,[desc,c]])=>'<p><strong>'+sid+'</strong>　'+esc(desc)+' '+labs(c)+'</p>').join('');
+    $('pa').innerHTML=card(v.answers[a],$('a').value);$('pb').innerHTML=card(v.answers[b],$('b').value)
+  }
+  $('results').innerHTML=Object.entries(names).filter(([m])=>m+'_'+k in data.metrics).map(([m,title])=>{
+    const id=m+'_'+k,[c,f,h,r]=data.metrics[id],style=id===b?'live':id===a?'base':'';
+    return '<tr class="'+style+'"><td>'+title+'</td><td>'+pct(r)+'</td><td>'+pct(c)+'</td><td class="f1" style="--w:'+pct(f)+'"><b>'+pct(f)+'</b></td><td>'+h+' / 10</td></tr>'
+  }).join('');
+  tick();
+}
+$('clip').onchange=pick;
+for(const i of ['a','b','cls'])$(i).onchange=update;
+for(const i of ['dark','diff'])$(i).onchange=picture;
+for(const i of [101,202])$('k'+i).onclick=()=>{k=i;update()};
+$('plot').onclick=e=>{t=Math.min(n()-1,Math.max(0,Math.floor((e.offsetX-44)*n()/($('plot').clientWidth-54))));tick()};
+$('scrub').oninput=e=>{t=Number(e.target.value);tick()};
+$('prev').onclick=()=>{t=Math.max(0,t-1);tick()};$('next').onclick=()=>{t=Math.min(n()-1,t+1);tick()};
+window.onresize=plot;
+pick();
+</script></body></html>

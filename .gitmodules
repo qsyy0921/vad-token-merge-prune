@@ -1,0 +1,6 @@
+[submodule "baseline/semvid"]
+	path = baseline/semvid
+	url = https://github.com/JiaqiLi404/TEC.git
+[submodule "methods/ocr"]
+	path = methods/ocr
+	url = https://github.com/sfeucht/ocr.git

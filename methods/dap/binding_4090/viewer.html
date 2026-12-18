@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>对象身份与行为绑定 · 4090 逐例复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172d37;background:#f0f4f5;font-family:system-ui,"Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6}main{max-width:1350px;margin:auto;padding:22px clamp(12px,3vw,44px) 60px}header{display:flex;align-items:center;justify-content:space-between;gap:18px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em}h2{font-size:18px}h3{font-size:15px}small,.small,summary{color:#506975;font-size:13px}.k{color:#00695e;font-size:11px;letter-spacing:.14em;font-weight:750}.tag{color:#006657;background:#ddf1e9;padding:4px 8px;border-radius:5px;font-size:12px;display:inline-block}section{background:white;border:1px solid #d9e3e5;border-radius:14px;margin-top:17px;padding:18px 22px}.bar,.title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.title{justify-content:space-between;margin-bottom:10px}select,button{border:1px solid #c6d3d5;border-radius:7px;padding:7px 10px;font:inherit;color:#143542;background:white;cursor:pointer}button:hover,button[aria-pressed=true]{background:#0b534e;color:#fff;border-color:#0b534e}button:disabled{opacity:.4;cursor:default}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid #edf1f2;padding:6px 10px}th:first-child,td:first-child{text-align:left}thead{background:#f5f8f8;color:#526976;font-size:12px}td:first-child{font-weight:560}.scroll{overflow-x:auto}td.rank{background:linear-gradient(to right,#d2eeea var(--pct),transparent var(--pct));background-origin:content-box}tr.sel{background:#f1fbf8}tr.base{background:#fff6e6}.muted{color:#69808a}p.note{font-size:13px;color:#4f6874;margin-top:11px;line-height:1.7}input{accent-color:#00695e;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.fig{background:#132b37;border-radius:10px;overflow:hidden;color:white}.fig p{padding:7px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13px}.fig b{font-size:15px}canvas{width:100%;height:auto;display:block;aspect-ratio:856/480}.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:14px 0 7px}.tools label{display:flex;gap:4px;align-items:center}.timeline{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 6px}.timeline button{font-size:13px;padding:5px 10px}.hint{background:#edf6f4;border-left:3px solid #269780;border-radius:5px;margin-top:10px;padding:10px 13px}.hint p{margin:4px 0}.legend{display:inline-flex;align-items:center;gap:6px}.swatch{display:inline-block;width:12px;height:12px;border-radius:2px}.actor{border-top:1px solid #dae4e6;padding:10px 0;overflow-wrap:anywhere}.actor strong{display:block;margin:4px 0}.actor summary{cursor:pointer}.who{font-size:13px;margin-right:8px;color:#776024}.panel{background:#f8fafb;border-radius:9px;padding:12px 15px;min-width:0}.panel h3{margin-bottom:5px}.label{display:inline-block;background:#deecef;font-size:12px;padding:2px 8px;border-radius:5px;margin:2px 4px 2px 0}.warn{color:#8b4213}.row{margin-bottom:12px}.foot{border-top:1px solid #d5e0e3;margin-top:22px;padding-top:12px}.n{font-variant-numeric:tabular-nums}
+@media(max-width:780px){section{padding:13px}.grid{grid-template-columns:1fr}.brand{display:none}.tools{gap:7px}select{max-width:100%}.bar{gap:6px}.title{align-items:start}}
+</style></head><body><main>
+<header><div><div class="k">SHANGHAITECH CAMPUS　/　QWEN3-VL-8B　/　4090</div><h1>对象身份与行为绑定</h1><p class="small">7 段多行为视频 · 13 位参与者 · 10 位多行为参与者 · 47 组有参考框的帧对</p></div><span class="tag brand">V5　整片与滑窗对照</span></header>
+<div class="hint" id="insight"></div>
+<section>
+<div class="title"><h2>整片检测表现</h2><div class="bar">每对保留 <button id="b101">101 / 405</button><button id="b202">202 / 405</button></div></div>
+<div class="scroll"><table><thead><tr><th>选点方式</th><th>动作位置覆盖</th><th>类别 F1</th><th>严格对象行为 F1</th><th>含可能匹配 F1</th><th>同一条完整归因</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p class="note">表中 F1 按 7 段视频合并计数。覆盖率按视频等权，限动作发生时的参考人物框。完整归因要求同一条记录中对象身份明确，且动作集合与参考完全一致。自动关联仍使用参考框。PMV 和四路指选点时使用的身份特征，解码时都保留四路。</p>
+</section>
+<section>
+<div class="title"><h2>同一帧里的 Token 选择</h2><div class="bar"><label>视频 <select id="clip"></select></label><label>左侧 <select id="left"></select></label><label>右侧 <select id="right"></select></label></div></div>
+<div class="small">选择有参考框的帧对，按钮标出两张原图的帧号。可单独查看每一帧。</div>
+<div id="times" class="timeline"></div>
+<div class="tools"><button id="f0">第一帧</button><button id="f1">第二帧</button><label><input type="checkbox" id="mask" checked>压暗丢弃位置</label><label><input type="checkbox" id="bbox" checked>人物参考框</label><label><input type="checkbox" id="diff" checked>标出选点差异</label></div>
+<div class="grid"><div class="fig"><p id="lh"></p><canvas id="a" width="856" height="480"></canvas></div><div class="fig"><p id="rh"></p><canvas id="b" width="856" height="480"></canvas></div></div>
+<div class="tools small"><span class="legend"><i class="swatch" style="background:#ffae33"></i>仅左侧保留</span><span class="legend"><i class="swatch" style="background:#14c9c6"></i>仅右侧保留</span><span id="nDiff"></span></div>
+<div class="hint" id="people"></div>
+<p class="note">27 × 15 网格按原图比例映射。两帧共享同一组空间索引。参考框仅用于标注和实验选点。D 开头的编号表示对照人员。模型实际接收选中的视觉向量和原位置编码。</p>
+</section>
+<section>
+<div class="title"><h2>V5 原始对象输出</h2><div class="bar">范围 <select id="scope"></select></div></div>
+<p class="small row" id="range"></p><div class="grid"><div class="panel" id="predA"></div><div class="panel" id="predB"></div></div>
+<p class="note">整片输出跟随上方的方法选择。滑窗只运行了 202 位置的原基线、已知身份四路和自动关联四路，可在下方选择。窗口独立解码，未自动合并身份。身份复核依据描述、动作细节和参考人物特征，仅作评测。</p>
+<div id="windowTools" class="tools"><label>滑窗右侧 <select id="winMethod"><option value="link_joint">自动关联 · 四路</option><option value="oracle_joint">已知身份 · 四路</option></select></label></div>
+</section><div class="foot small">仅用于探索性分析。身份复核按视频和描述哈希去重，并隐藏策略名。参考人物由 P 编号标示，无法可靠定位的预测不会计入严格命中。原始输出和复核表见同目录。</div>
+</main><script type="application/json" id="raw">__PAYLOAD__</script><script>
+"use strict";
+const E=id=>document.getElementById(id), data=JSON.parse(E('raw').textContent),
+names={full:'不压缩',replay:'75∶25 · 旧索引',native:'75∶25 · 本卡重算',frame:'逐帧参考框',oracle_pmv:'已知身份 · PMV',oracle_joint:'已知身份 · 四路',shuffle_joint:'打乱身份 · 四路',link_pmv:'自动关联 · PMV',link_joint:'自动关联 · 四路'},
+lang={bicycle:'骑自行车',running:'跑步',skateboarding:'滑滑板',jumping:'跳跃',car:'汽车行驶',fighting:'打斗',motorcycle:'骑摩托车',falling:'摔倒',throwing:'抛掷',stroller:'推婴儿车',hand_truck:'手推货车'};
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const labels=xs=>xs.map(x=>'<span class="label">'+esc(lang[x]||x)+'</span>').join('')||'无';
+const pct=x=>(100*x).toFixed(1)+'%';
+const options=o=>Object.entries(o).map(([k,s])=>'<option value="'+k+'">'+s+'</option>').join('');
+const set=(id,value)=>E(id).setAttribute('aria-pressed',String(value));
+let k=202,t=0,f=0,version=0;
+E('clip').innerHTML=options(Object.fromEntries(Object.keys(data.cases).map(v=>[v,v])));
+E('left').innerHTML=E('right').innerHTML=options(names);
+E('clip').value='03_0033';E('left').value='replay';E('right').value='link_joint';
+const active=()=>data.cases[E('clip').value], suffix=p=>p+'_'+(p==='full'?405:k);
+function summary(){
+  set('b101',k===101);set('b202',k===202);
+  const s=data.metrics[suffix('link_joint')],p=data.metrics[suffix('replay')];E('insight').textContent='每对保留 '+k+' 个位置时，原索引基线与四路自动关联的动作框覆盖分别为 '+pct(p[2])+' 和 '+pct(s[2])+'，严格对象行为 F1 分别为 '+pct(p[1])+' 和 '+pct(s[1])+'。四路自动关联把 '+s[3]+' / 10 位多行为对象的动作完整写入同一条记录。';
+  E('metrics').innerHTML=Object.entries(names).map(([key,label])=>{
+    const [cls,strict,box,n,inc]=data.metrics[suffix(key)];
+    const style=E('right').value===key?'sel':E('left').value===key?'base':'';
+    return '<tr class="'+style+'"><td>'+label+'</td><td>'+pct(box)+'</td><td>'+pct(cls)+'</td><td class="rank" style="--pct:'+pct(strict)+'"><b>'+pct(strict)+'</b></td><td>'+pct(inc)+'</td><td>'+n+' / 10</td></tr>';
+  }).join('');
+}
+function canvas(id,img,mask,other,boxes,color){
+  const ctx=E(id).getContext('2d');ctx.drawImage(img,0,0,856,480);
+  for(let i=0;i<405;i++){
+    const x=i%27*856/27, y=Math.floor(i/27)*32,w=856/27;
+    if(!mask[i]&&E('mask').checked){ctx.fillStyle='rgba(3,14,22,.68)';ctx.fillRect(x,y,w+.22,32)}
+    if(mask[i]&&!other[i]&&E('diff').checked){
+      ctx.fillStyle=color+'60';ctx.fillRect(x,y,w,32);ctx.strokeStyle=color;ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,w-2,30);
+    }
+  }
+  if(E('bbox').checked) for(const [name,bb] of boxes){
+    const [x,y,r,b]=bb[f];const col=name.startsWith('D')?'#e1d9fa':'#fcfaf5';
+    ctx.strokeStyle='#172a36';ctx.lineWidth=4;ctx.strokeRect(x,y,r-x,b-y);
+    ctx.strokeStyle=col;ctx.lineWidth=2;ctx.strokeRect(x,y,r-x,b-y);
+    const y0=y<23?y:y-23;ctx.fillStyle=col;ctx.fillRect(x-1,y0,44,23);
+    ctx.font='bold 15px system-ui';ctx.fillStyle='#162838';ctx.fillText(name,x+4,y0+17);
+  }
+}
+const bits=s=>{const arr=atob(s);return Array.from({length:405},(_,i)=>(arr.charCodeAt(i>>3)>>(i%8))&1)};
+function show(){
+  const q=active(),p=q.times[t],l=E('left').value,r=E('right').value;
+  const la=bits(p.mask[suffix(l)]),ra=bits(p.mask[suffix(r)]),a=la.reduce((a,b)=>a+b,0),b=ra.reduce((a,b)=>a+b,0),n=la.filter((x,i)=>x&&ra[i]).length;
+  set('f0',f===0);set('f1',f===1);
+  E('lh').innerHTML='<b>'+names[l]+'</b><span>'+a+' 个位置</span>';E('rh').innerHTML='<b>'+names[r]+'</b><span>'+b+' 个位置</span>';
+  E('nDiff').textContent='第 '+p.f[f]+' 帧　·　共同保留 '+n+'　·　左侧独有 '+(a-n)+'　·　右侧独有 '+(b-n);
+  E('times').innerHTML=q.times.map((t0,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===t)+'">'+t0.f.join(' / ')+'</button>').join('');
+  E('people').innerHTML=Object.entries(q.who).map(([who,[desc,acts]])=>'<p><strong>'+who+'</strong>　'+esc(desc)+' '+labels(acts)+'</p>').join('');
+  const img=new Image(),key=++version;
+  img.onload=()=>{if(key===version){canvas('a',img,la,ra,p.box,'#ffae33');canvas('b',img,ra,la,p.box,'#14c9c6')}};
+  img.src='data:image/jpeg;base64,'+p.img[f];
+  summary();pred();
+}
+function card(row,label){
+  let html='<h3>'+label+'</h3><p class="small">'+row.n.toLocaleString()+' 个视觉位置 · 生成 '+row.g+' 个 Token</p>';
+  if(!row.ok)return html+'<p class="warn">输出无法解析，计作漏检。</p><details><summary>查看原文</summary>'+esc(row.raw)+'</details>';
+  html+='<div class="row">'+labels(row.c)+'</div>';
+  if(!row.schema)html+='<p class="warn">结构或类别一致性检查未通过</p>';
+  for(const [s,desc,acts,detail,reason]of row.a){
+    const grade=s==='-'?'未计入身份命中':s[0]==='?'?'可能 '+s.slice(1):'严格 '+s;
+    html+='<div class="actor"><span class="who">'+esc(grade)+'</span>'+labels(acts)+'<strong>'+esc(desc)+'</strong><p>'+esc(detail)+'</p><details><summary>模型给出的依据</summary>'+esc(reason)+'</details></div>';
+  }
+  return html;
+}
+function pred(){
+  const q=active(),scope=E('scope').value||'whole',whole=scope==='whole',rs=q.pred[scope];
+  E('windowTools').style.display=whole?'none':'flex';
+  const l=whole?E('left').value:'replay',r=whole?E('right').value:E('winMethod').value;
+  E('predA').innerHTML=card(rs[whole?suffix(l):l+'_202'],names[l]);
+  E('predB').innerHTML=card(rs[whole?suffix(r):r+'_202'],names[r]);
+  const seg=q.windows.find(w=>w.name===scope);
+  E('range').textContent=whole?'整段视频独立生成，每人可包含多个行为。':'独立窗口 · 第 '+seg.first+' 至 '+seg.last+' 帧 · 每对保留 202 个位置。上方网格仍可查看本视频的全部标注帧对。';
+}
+function loadClip(){
+  const q=active(); t=0;f=0;
+  E('scope').innerHTML=options({whole:'整片',...Object.fromEntries(q.windows.map(w=>[w.name,'帧 '+w.first+' – '+w.last]))});
+  show();
+}
+for(const i of [101,202])E('b'+i).onclick=()=>{k=i;show()};
+for(const i of [0,1])E('f'+i).onclick=()=>{f=i;show()};
+for(const i of ['left','right','mask','diff','bbox'])E(i).onchange=show;
+E('times').onclick=ev=>{if(ev.target.dataset.i!==undefined){t=Number(ev.target.dataset.i);show()}};
+E('clip').onchange=loadClip;E('scope').onchange=pred;E('winMethod').onchange=pred;
+loadClip();
+</script></body></html>

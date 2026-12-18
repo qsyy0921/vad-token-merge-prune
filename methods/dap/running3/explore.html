@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Running · 三层视觉证据</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f0f3f6;color:#162e3a;font:14px/1.6 'Segoe UI','Microsoft YaHei',sans-serif}main{max-width:1340px;margin:auto;padding:22px 34px 28px}header,.row,.controls,.tabs,.keys,.read{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.row{justify-content:space-between}
+h1,h2,h3,p,figure{margin:0}h1{font-size:25px;line-height:1.4}h2{font-size:16px;letter-spacing:.2px}header{margin:0 0 15px}.eyebrow{color:#087465;font-size:11px;letter-spacing:1.8px;font-weight:700}.tag{background:#dfede9;color:#175e52;border:1px solid #c1ded5;font-weight:650;border-radius:22px;padding:5px 13px}
+.controls,article,details{padding:13px 16px;margin-bottom:13px;border:1px solid #d9e2e7;border-radius:12px;background:white}.controls label{display:grid;gap:3px;font-size:12px;color:#4b6471;font-weight:600}.controls{align-items:end;gap:14px}.tabs{margin-left:auto;gap:6px}button,select{height:34px;padding:2px 10px;background:#fff;border:1px solid #bccdd4;border-radius:6px;font:600 14px "Segoe UI","Microsoft YaHei",sans-serif;color:#1a3540;max-width:100%;cursor:pointer}button:hover,button:focus,select:focus{border-color:#008171}button[aria-pressed=true]{background:#006b60;border-color:#006b60;color:#fff}.mini,small,footer{font-size:12px;color:#546979}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 12px}.frame{position:relative;aspect-ratio:856/480;background:#22343c;overflow:hidden}.frame img,.frame svg{display:block;width:100%;height:100%;position:absolute;left:0;top:0}.frame svg{pointer-events:none}figure{border-radius:10px;overflow:hidden;background:#112c39;color:#f2f7f8}figcaption{padding:9px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px}figcaption span{color:#b9d5db;font-size:12px}#timeline{width:100%;height:113px;display:block;cursor:crosshair;touch-action:none}.keys{gap:14px;color:#4c626f;font-size:12px}.keys b{border-radius:8px;background:var(--color);width:13px;height:5px;display:inline-block;margin-right:5px;vertical-align:middle}#scrub{width:100%;accent-color:#087568;margin:6px 0 0;cursor:pointer}
+.tracks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}.tracks button{height:auto;text-align:left;padding:8px 11px;background:#f6f9fa;min-height:77px;line-height:1.5}.tracks .sel{background:#edf8f5;border:1.6px solid #008777}.tracks span{display:block;color:#526977;font-size:12px;font-weight:400}.tracks strong{color:#04675a;float:right}
+summary{cursor:pointer;font-weight:650}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.read{display:block;border-top:1px solid #e2e8ed;margin-top:10px;padding-top:9px}.read div{font-weight:650;color:#166559}pre{font:13px/1.65 "Microsoft YaHei",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;background:#f4f7f8;padding:10px;border-radius:6px}.legend{margin-bottom:10px}.status{font-size:13px;padding:3px 9px;background:#e1eee9;color:#006750;border-radius:5px;font-weight:650}.warn{color:#9a410c;background:#fff0dd}#failure{padding:12px;background:#fff2dc;color:#8f4311;border-radius:8px;margin:10px 0}a{color:#087465}
+@media(max-width:960px){.tabs{margin-left:0}.tracks{grid-template-columns:repeat(3,1fr)}main{padding:14px}.compare,.cards{grid-template-columns:1fr}.controls{gap:8px}header{align-items:start}h1{font-size:22px}}
+@media(max-width:530px){.tracks{grid-template-columns:1fr 1fr}.controls label{max-width:100%}.keys{gap:7px}main{padding:10px}article,.controls{padding:10px}}
+</style></head>
+<body><main><header><div><div class="eyebrow">SHANGHAITECH CAMPUS　/　QWEN3-VL-8B</div><h1>跑步证据如何进入压缩序列</h1></div><div class="tag" id="stats"></div></header>
+<div class="controls">
+<label>测试视频<select id="vid"></select></label>
+<label>① 局部语义与变化<select id="map"><option value="static">人体与姿态综合</option><option value="person">躯干和人物</option><option value="leg">腿部</option><option value="extend">迈步姿态</option><option value="lean">躯干前倾</option><option value="split">双腿分离</option><option value="swing">手臂前后姿态</option><option value="bent">屈膝 · 诊断</option><option value="foot">脚部 · 诊断</option><option value="heel">脚跟抬起 · 诊断</option><option value="move">四路特征变化</option><option value="gait">事件保留优先级</option><option value="off">查看原图</option></select></label>
+<label>③ 选择方案<select id="method"><option value="event">三层事件压缩</option><option value="semantic">原语义轮选</option><option value="joint">原时空联合</option><option value="motion">四路特征变化</option><option value="static">人体候选</option><option value="track">加入身份关联</option><option value="eventflat">事件等额分配</option><option value="shift">时间错位对照</option></select></label>
+<label>平均预算<select id="k"><option>202</option><option>101</option></select></label>
+<div class="tabs"><button id="bbox" aria-pressed="true">候选框</button><button id="gt" aria-pressed="false">参考框</button><button id="grid" aria-pressed="true">网格</button></div>
+</div>
+<div class="row"><h2 id="when"></h2><div class="tabs"><button id="prev" aria-label="上一组">←</button><button id="flip">切换到第 2 帧</button><button id="next" aria-label="下一组">→</button></div></div>
+<div id="failure" hidden></div>
+<div class="compare">
+<figure><div class="frame"><img alt="校园监控采样帧" id="imgA"><svg id="a" viewBox="0 0 856 480"></svg></div><figcaption><b id="maptitle"></b><span>越暖表示片内相对响应越高</span></figcaption></figure>
+<figure><div class="frame"><img alt="实际保留位置" id="imgB"><svg id="b" viewBox="0 0 856 480"></svg></div><figcaption><b id="masktitle"></b><span>暗格已删除 · 亮格保留</span></figcaption></figure>
+</div>
+<article><div class="row"><h2>② 自动关联的候选人物</h2><span class="mini" id="who"></span></div><div class="tracks" id="tracks"></div><div class="mini" style="margin-top:8px">点击卡片查看前后轨迹。青色为当前候选，黄色虚线为评测参考框。编号由算法生成，候选可能包含重复人物或背景。</div></article>
+<article><div class="row"><h2>整片事件分数与预算</h2><div class="keys"><span><b style="--color:#008577"></b>事件分数</span><span><b style="--color:#c18c49"></b>局部语义</span><span><b style="--color:#b8c9da"></b>保留数</span><span><b style="--color:#ffd676"></b>跑步参考时段</span></div></div>
+<canvas id="timeline"></canvas><input id="scrub" type="range" aria-label="切换双帧组" min="0" value="0">
+<div class="row mini"><span id="duration"></span><span id="budget"></span></div></article>
+<details id="answers"><summary>整片 V5 输出对照 · 固定展示完整输入、语义 202 和事件 202</summary><div class="cards" id="pred"></div></details>
+<footer>参考时间和框仅参与评测。两条曲线各自按片内峰值缩放，分数仅用于排序。双帧共用位置，切换采样帧时同一组响应保持不变。原图读取本机数据集，不联网。</footer>
+</main><script>
+const {base,data}=/*DATA*/null;
+const $=i=>document.getElementById(i),show=i=>$(i).getAttribute('aria-pressed')==='true',pad=n=>('00'+n).slice(-3);
+const vids=Object.keys(data);let q,v,t=0,frame=0,target=-1,active,mask,counts;
+for(let id of vids){const a=data[id];$('vid').add(new Option(id+' · '+(a.truth.includes('running')?'跑步':'其他'),id))}
+$('stats').textContent=vids.length+' 段视频　·　'+Object.values(data).reduce((a,z)=>a+z.ns.length,0).toLocaleString()+' 组双帧';
+function init(reset=true){
+ v=$('vid').value;q=data[v];frame=0;target=-1;const n=q.ns.length;
+ $('scrub').max=n-1;t=v==='01_0026'?30:q.scores.event.reduce((b,x,i,a)=>x>a[b]?i:b,0);
+ $('pred').replaceChildren();for(let [id,name]of [['full','全部 405'],['semantic','原语义轮选 202'],['event','三层事件 202']]){
+  let a=q.pred[id],b=document.createElement('div');b.className='read';let h=document.createElement('b'),p=document.createElement('div'),r=document.createElement('pre');h.textContent=name;p.textContent=a?(a['异常类别'].join(' · ')||'无异常'):'暂无有效输出';r.textContent=a?JSON.stringify(a['异常对象'],null,2):'—';b.append(h,p,r);$('pred').append(b)
+ }
+ select()
+}
+function select(){
+ let m=$('method').value+'_'+$('k').value;
+ let raw=atob(q.masks[m]);mask=q.ns.map((_,j)=>Array.from({length:405},(_,i)=>(raw.charCodeAt(j*51+(i>>3))>>(i%8))&1));
+ counts=mask.map(a=>a.reduce((x,y)=>x+y,0));render();
+}
+function rect(x,y,w,h,k){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" '+k+'/>'}
+function render(){
+ $('failure').hidden=true;$('scrub').value=t;
+ const ns=q.ns[t],im=base+'/'+v+'/'+pad(ns[frame])+'.jpg';
+ $('imgA').src=im;$('imgB').src=im;
+ $('when').textContent=v+'　·　组 '+t+' / '+(q.ns.length-1)+'　·　第 '+ns[frame]+' 帧　·　'+q.ts[t].toFixed(2)+' 秒（组中心）';
+ $('flip').textContent='切换到第 '+(frame?1:2)+' 帧';
+ const name=$('map').value;let heat=name==='off'?null:atob(q.layers[name]),acc='',dark='',lines='',marks='',cx=856/27,cy=32;
+ for(let i=0;i<405;i++){
+  const x=i%27*cx,y=Math.floor(i/27)*cy;
+  if(heat){let z=heat.charCodeAt(t*405+i)/255;if(z>.055)acc+=rect(x,y,cx,cy,'fill="rgb(255,'+Math.round(218-158*z)+',25)" opacity="'+(.7*Math.pow(z,.76))+'"')}
+  if(!mask[t][i])dark+=rect(x,y,cx+.3,cy+.3,'fill="#041220" opacity=".77"')
+ }
+ if(show('grid')){
+  for(let j=1;j<27;j++)lines+='M'+j*cx+' 0V480';
+  for(let j=1;j<15;j++)lines+='M0 '+j*cy+'H856';
+  lines='<path d="'+lines+'" fill="none" stroke="white" opacity=".42" stroke-width=".8"/>'
+ }
+ let c=q.tracks[t];if(!c.some(a=>a[0]===target))target=c.length?c.reduce((a,b)=>a[7]>b[7]?a:b)[0]:-1;
+ let sorted=c.slice().sort((a,b)=>b[7]-a[7]);
+ $('tracks').replaceChildren();$('who').textContent=c.length?'轨迹编号 · 事件分数 · 位移速率（人高/秒） · 腿区相对变化':'这组没有候选';
+ if(show('bbox')&&target>=0){
+    let pts=[],before=-1;
+    for(let j=Math.max(t-5,0);j<=Math.min(t+4,q.ns.length-1);j++){let a=q.tracks[j].find(z=>z[0]===target);if(a){pts.push((before<0||j-before>2?'M':'L')+a[1]*cx+' '+a[2]*cy);before=j}}
+    if(pts.length>1)marks+='<path d="'+pts.join(' ')+'" fill="none" stroke="#00ffd0" stroke-width="3" stroke-dasharray="6 4"/>'
+ }
+ for(let z of sorted){
+    let [id,x,y,w,h,speed,rel,score,phase,span]=z;
+    const pick=id===target,col=pick?'#17ffd4':'#f1f5ff',x0=(x-w/2)*cx,y0=(y-h/2)*cy;
+    if(show('bbox')){
+      marks+=rect(x0,y0,w*cx,h*cy,'fill="none" stroke="'+col+'" opacity="'+(pick?1:.7)+'" stroke-width="'+(pick?3:1.4)+'"');
+      let lx=Math.max(0,Math.min(x0,809)),ly=Math.max(16,y0-4);
+      marks+='<text x="'+lx+'" y="'+ly+'" fill="'+col+'" stroke="#06212d" paint-order="stroke" stroke-width="4" font-size="17" font-family="sans-serif" font-weight="700">#'+id+'</text>'
+    }
+    let btn=document.createElement('button');btn.className=pick?'sel':'';
+    btn.innerHTML='<strong>'+score.toFixed(2)+'</strong>#'+id+'<span>速度 '+speed.toFixed(2)+' · 变化 '+rel.toFixed(2)+'</span><span>共 '+span+' 组'+(phase?' / '+[(phase&1?'起点':''),(phase&2?'峰值':''),(phase&4?'结束':'')].filter(Boolean).join('·'):'')+'</span>';
+    btn.onclick=()=>{target=id;render()};$('tracks').append(btn)
+ }
+ if(show('gt'))for(let [id,pos]of Object.entries(q.boxes[t])){let [x,y,x1,y1]=pos[frame];marks+=rect(x,y,x1-x,y1-y,'fill="none" stroke="#ffdb45" stroke-dasharray="6,3" stroke-width="3"')+'<text x="'+x+'" y="'+Math.min(472,y1+17)+'" fill="#ffdb45" stroke="#06212d" paint-order="stroke" stroke-width="4" font-size="16">'+id+'</text>'}
+ $('a').innerHTML=acc+lines+marks;$('b').innerHTML=dark+lines+marks;
+ $('maptitle').textContent=$('map').selectedOptions[0].textContent;$('masktitle').textContent=$('method').selectedOptions[0].textContent+'　'+counts[t]+' / 405';
+ $('duration').textContent='当前组事件分数 '+q.scores.event[t].toFixed(3)+'　·　参考类别 '+q.truth.join('、');
+ $('budget').textContent='总预算 '+counts.reduce((a,b)=>a+b,0).toLocaleString()+' / '+(q.ns.length*405).toLocaleString()+'　·　平均 '+$('k').value+' 个位置';
+ draw()
+}
+function draw(){
+ let s=$('timeline'),w=s.clientWidth,h=s.clientHeight;if(!w||!q)return;s.width=2*w;s.height=2*h;let ctx=s.getContext('2d');ctx.scale(2,2);
+ let n=q.ns.length,dx=w/n;
+ for(let j=0;j<n;j++){
+  if(q.active[j]){ctx.fillStyle='#fff3d2';ctx.fillRect(j*dx,0,dx,h);ctx.fillStyle='#f5c155';ctx.fillRect(j*dx,h-5,dx,5)}
+  let nh=counts[j]/405*(h-8);
+  ctx.fillStyle=j===t?'#6f8ba5':'#cddae7';ctx.fillRect(j*dx+1,h-nh-7,dx-2,nh)
+ }
+ for(let [k,col]of [['static','#b7792e'],['event','#008577']]){ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=2.5;let z=q.scores[k],max=Math.max(.25,...z)*1.1;for(let j=0;j<n;j++){ctx.lineTo(dx*(j+.5),h-9-(h-18)*z[j]/max)}ctx.stroke()}
+ ctx.fillStyle='#173f51';ctx.fillRect(dx*(t+.5)-1,0,2,h)
+}
+$('imgA').onerror=()=>{$('failure').hidden=false;$('failure').textContent='原图路径不可用，请在含原始数据集的电脑上打开。时间轴和选点仍可查看。'};
+$('timeline').onclick=e=>{t=Math.max(0,Math.min(q.ns.length-1,Math.floor(e.offsetX/$('timeline').clientWidth*q.ns.length)));render()};
+$('scrub').oninput=()=>{t=Number($('scrub').value);render()};
+for(let k of ['bbox','grid','gt'])$(k).onclick=()=>{$(k).setAttribute('aria-pressed',String(!show(k)));render()};
+$('map').onchange=render;$('vid').onchange=init;for(let k of ['method','k'])$(k).onchange=select;
+$('flip').onclick=()=>{frame=1-frame;render()};
+for(let [a,d]of [['next',1],['prev',-1]])$(a).onclick=()=>{t=(t+d+q.ns.length)%q.ns.length;render()};
+$('vid').value='01_0026';init();window.addEventListener('resize',draw)
+</script></body></html>

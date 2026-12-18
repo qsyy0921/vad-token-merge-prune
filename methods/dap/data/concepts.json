@@ -1,0 +1,134 @@
+[
+  {
+    "id": "O01",
+    "group": "对象",
+    "semantic_zh": "人",
+    "pilot": true,
+    "question": "Is the central subject a person?",
+    "region_zh": "完整人形，从头部到双脚",
+    "positive_zh": "近处和远处可辨认的人，覆盖不同姿态",
+    "hard_negative_zh": "与人同尺度的竖直标牌、衣架或立柱",
+    "unknown_zh": "人形照片、假人和真人难区分"
+  },
+  {
+    "id": "O02",
+    "group": "对象",
+    "semantic_zh": "自行车",
+    "pilot": true,
+    "question": "Is the central object a bicycle?",
+    "region_zh": "含车架和前后轮的车体",
+    "positive_zh": "有骑乘者和无人骑乘的自行车均纳入",
+    "hard_negative_zh": "相近视角的摩托车或其他两轮车",
+    "unknown_zh": "车架和轮组都不可辨"
+  },
+  {
+    "id": "O03",
+    "group": "对象",
+    "semantic_zh": "滑板",
+    "pilot": true,
+    "question": "Is the central object a skateboard?",
+    "region_zh": "整块板，含可见轮组",
+    "positive_zh": "空板、手持板、有人脚踩的板",
+    "hard_negative_zh": "同尺度长木条、踏板车底板或长形地砖",
+    "unknown_zh": "仅露出难识别的板边"
+  },
+  {
+    "id": "P02",
+    "group": "部件",
+    "semantic_zh": "躯干",
+    "pilot": true,
+    "question": "Is the center of the crop on a person's torso?",
+    "region_zh": "肩线至髋部之间的躯干",
+    "positive_zh": "不同上衣和朝向的人体胸腹或背部",
+    "hard_negative_zh": "同一人的手臂、大腿或背包局部",
+    "unknown_zh": "躯干轮廓被物品完全遮住"
+  },
+  {
+    "id": "P05",
+    "group": "部件",
+    "semantic_zh": "腿",
+    "pilot": true,
+    "question": "Is the center of the crop on a person's leg between the hip and the ankle?",
+    "region_zh": "髋部至踝部之间的腿部",
+    "positive_zh": "长裤、短裤等不同穿着的腿部",
+    "hard_negative_zh": "相似朝向的手臂或车架杆",
+    "unknown_zh": "腿部完全被裙摆或遮挡物覆盖"
+  },
+  {
+    "id": "P06",
+    "group": "部件",
+    "semantic_zh": "脚（包括鞋）",
+    "pilot": true,
+    "question": "Is the center of the crop on a person's foot or the shoe they are wearing?",
+    "region_zh": "脚部或脚穿的鞋",
+    "positive_zh": "走路、站立、骑车或踩板时的脚",
+    "hard_negative_zh": "同一场景中的板面、小腿或未穿着的鞋",
+    "unknown_zh": "鞋和板面无法分开辨认"
+  },
+  {
+    "id": "S01",
+    "group": "姿态",
+    "semantic_zh": "身体直立",
+    "pilot": true,
+    "question": "Is the person's torso upright?",
+    "region_zh": "肩、髋与躯干，保留地面方向",
+    "positive_zh": "站立或坐下时，躯干接近竖直",
+    "hard_negative_zh": "同一视角中躯干明显前倾或侧倾",
+    "unknown_zh": "模糊或相机倾斜使竖直方向不明"
+  },
+  {
+    "id": "S02",
+    "group": "姿态",
+    "semantic_zh": "身体前倾",
+    "pilot": true,
+    "question": "Is the person's upper body leaning forward from the hips?",
+    "region_zh": "肩线、躯干、髋部，保留朝向线索",
+    "positive_zh": "相对身体朝向，肩部明显位于髋部前方",
+    "hard_negative_zh": "同样场景与物体下直立或后仰的人",
+    "unknown_zh": "只有头低下，无法看清肩髋朝向"
+  },
+  {
+    "id": "S07",
+    "group": "姿态",
+    "semantic_zh": "双腿前后大幅分开",
+    "pilot": true,
+    "question": "Are the person's legs spread far apart in a front-to-back stride?",
+    "region_zh": "双髋至双脚，保留身体朝向",
+    "positive_zh": "迈大步时一条腿在前，另一条腿明显在后",
+    "hard_negative_zh": "双腿左右分开站立、小步或并腿",
+    "unknown_zh": "双腿重叠或身体的前后方向无法判断"
+  },
+  {
+    "id": "R01",
+    "group": "空间关系",
+    "semantic_zh": "人跨坐在自行车上",
+    "pilot": true,
+    "question": "Is the person seated astride the bicycle?",
+    "region_zh": "人和自行车的联合区域，含髋、座和两腿",
+    "positive_zh": "髋部在车座上且两腿分处车架两侧",
+    "hard_negative_zh": "同一类车旁站立扶车，双脚在车身同侧",
+    "unknown_zh": "遮挡使坐姿、跨坐和站在旁边无法区分"
+  },
+  {
+    "id": "R05",
+    "group": "空间关系",
+    "semantic_zh": "人站在滑板上",
+    "pilot": true,
+    "question": "Is the person standing on a skateboard?",
+    "region_zh": "全身和整块滑板的联合区域",
+    "positive_zh": "清楚呈现站在板上的支撑姿态，可屈膝",
+    "hard_negative_zh": "人坐在旁边把脚搁在板上，或人手拿滑板",
+    "unknown_zh": "上下板瞬间无法判断是否以板支撑站立"
+  },
+  {
+    "id": "R06",
+    "group": "空间关系",
+    "semantic_zh": "脚踩在滑板板面上",
+    "pilot": true,
+    "question": "Is a person's foot resting on the top of the skateboard deck?",
+    "region_zh": "脚、板面及二者接触处",
+    "positive_zh": "至少一只脚与板面上侧明确接触，坐着搁脚也算",
+    "hard_negative_zh": "脚落在板旁或悬在板上方，有可见间隙",
+    "unknown_zh": "只见遮挡重叠，不能确认脚是否落在板面"
+  }
+]

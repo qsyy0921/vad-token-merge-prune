@@ -1,0 +1,38 @@
+{
+  "model": "/root/rivermind-data/models/Qwen3-VL-8B-Instruct",
+  "dataset": "/root/rivermind-data/datasets/shanghaitech-campus",
+  "fps": 4,
+  "primary_grid": [
+    27,
+    15
+  ],
+  "resolutions": [
+    [
+      27,
+      15
+    ],
+    [
+      36,
+      20
+    ],
+    [
+      54,
+      30
+    ]
+  ],
+  "pilot": [
+    "O02",
+    "P05",
+    "S07",
+    "R01"
+  ],
+  "shots": 16,
+  "seed": 61127,
+  "patch": 16,
+  "merge": 2,
+  "crop_grid": [
+    12,
+    12
+  ],
+  "min_context": 96
+}

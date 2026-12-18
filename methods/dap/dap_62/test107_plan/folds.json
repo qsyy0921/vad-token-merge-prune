@@ -1,0 +1,1420 @@
+{
+  "status": "proposal_only",
+  "protocol": "3-fold internal cross-validation grouped by scene, exact duplicate removed",
+  "dataset_root": "F:/基于语义的token压缩/shanghaitech-capus",
+  "manifest_sha256": "85a81fc1502ae7c9162e55fa11ede34991ebace3dbfc6f87e0a5559623635367",
+  "pilot_ids": [
+    "O01",
+    "O02",
+    "O03",
+    "P02",
+    "P05",
+    "P06",
+    "S01",
+    "S02",
+    "S07",
+    "R01",
+    "R05",
+    "R06"
+  ],
+  "n_files": 107,
+  "n_scored_original": 101,
+  "n_scored_unique": 100,
+  "n_pilot_videos": 71,
+  "n_nonpilot_videos": 29,
+  "rounds": [
+    {
+      "held_out_fold": "A",
+      "held_out_scenes": [
+        "01"
+      ],
+      "evaluation_videos": [
+        "01_0014",
+        "01_0015",
+        "01_0016",
+        "01_0025",
+        "01_0026",
+        "01_0027",
+        "01_0028",
+        "01_0029",
+        "01_0030",
+        "01_0051",
+        "01_0052",
+        "01_0053",
+        "01_0054",
+        "01_0055",
+        "01_0056",
+        "01_0063",
+        "01_0064",
+        "01_0073",
+        "01_0076",
+        "01_0129",
+        "01_0130",
+        "01_0131",
+        "01_0132",
+        "01_0133",
+        "01_0134",
+        "01_0135",
+        "01_0136",
+        "01_0138",
+        "01_0139",
+        "01_0140",
+        "01_0141",
+        "01_0162",
+        "01_0163",
+        "01_0177"
+      ],
+      "n_eval": 34,
+      "n_eval_pilot_videos": 26,
+      "n_eval_by_label": {
+        "bicycle": 17,
+        "running": 6,
+        "skateboarding": 6
+      },
+      "calibration_pool": [
+        "02_0128",
+        "02_0161",
+        "02_0164",
+        "03_0031",
+        "03_0032",
+        "03_0033",
+        "03_0035",
+        "03_0041",
+        "03_0059",
+        "03_0060",
+        "03_0061",
+        "04_0001",
+        "04_0003",
+        "04_0004",
+        "04_0011",
+        "04_0012",
+        "04_0013",
+        "04_0046",
+        "04_0050",
+        "05_0017",
+        "05_0018",
+        "05_0019",
+        "05_0020",
+        "05_0021",
+        "05_0022",
+        "05_0023",
+        "05_0024",
+        "06_0144",
+        "06_0145",
+        "06_0147",
+        "06_0150",
+        "06_0153",
+        "06_0155",
+        "07_0005",
+        "07_0006",
+        "07_0007",
+        "07_0009",
+        "07_0047",
+        "07_0048",
+        "07_0049",
+        "08_0044",
+        "08_0058",
+        "08_0077",
+        "08_0078",
+        "08_0079",
+        "08_0080",
+        "08_0156",
+        "08_0159",
+        "08_0178",
+        "08_0179",
+        "10_0037",
+        "10_0038",
+        "10_0042",
+        "10_0074",
+        "10_0075",
+        "11_0176",
+        "12_0142",
+        "12_0143",
+        "12_0148",
+        "12_0149",
+        "12_0151",
+        "12_0152",
+        "12_0154",
+        "12_0173",
+        "12_0174",
+        "12_0175"
+      ],
+      "n_calibration_pool": 66,
+      "n_calibration_pool_by_label": {
+        "bicycle": 20,
+        "running": 22,
+        "skateboarding": 5
+      }
+    },
+    {
+      "held_out_fold": "B",
+      "held_out_scenes": [
+        "07",
+        "08",
+        "10",
+        "11",
+        "12"
+      ],
+      "evaluation_videos": [
+        "07_0005",
+        "07_0006",
+        "07_0007",
+        "07_0009",
+        "07_0047",
+        "07_0048",
+        "07_0049",
+        "08_0044",
+        "08_0058",
+        "08_0077",
+        "08_0078",
+        "08_0079",
+        "08_0080",
+        "08_0156",
+        "08_0159",
+        "08_0178",
+        "08_0179",
+        "10_0037",
+        "10_0038",
+        "10_0042",
+        "10_0074",
+        "10_0075",
+        "11_0176",
+        "12_0142",
+        "12_0143",
+        "12_0148",
+        "12_0149",
+        "12_0151",
+        "12_0152",
+        "12_0154",
+        "12_0173",
+        "12_0174",
+        "12_0175"
+      ],
+      "n_eval": 33,
+      "n_eval_pilot_videos": 25,
+      "n_eval_by_label": {
+        "bicycle": 11,
+        "running": 12,
+        "skateboarding": 4
+      },
+      "calibration_pool": [
+        "01_0014",
+        "01_0015",
+        "01_0016",
+        "01_0025",
+        "01_0026",
+        "01_0027",
+        "01_0028",
+        "01_0029",
+        "01_0030",
+        "01_0051",
+        "01_0052",
+        "01_0053",
+        "01_0054",
+        "01_0055",
+        "01_0056",
+        "01_0063",
+        "01_0064",
+        "01_0073",
+        "01_0076",
+        "01_0129",
+        "01_0130",
+        "01_0131",
+        "01_0132",
+        "01_0133",
+        "01_0134",
+        "01_0135",
+        "01_0136",
+        "01_0138",
+        "01_0139",
+        "01_0140",
+        "01_0141",
+        "01_0162",
+        "01_0163",
+        "01_0177",
+        "02_0128",
+        "02_0161",
+        "02_0164",
+        "03_0031",
+        "03_0032",
+        "03_0033",
+        "03_0035",
+        "03_0041",
+        "03_0059",
+        "03_0060",
+        "03_0061",
+        "04_0001",
+        "04_0003",
+        "04_0004",
+        "04_0011",
+        "04_0012",
+        "04_0013",
+        "04_0046",
+        "04_0050",
+        "05_0017",
+        "05_0018",
+        "05_0019",
+        "05_0020",
+        "05_0021",
+        "05_0022",
+        "05_0023",
+        "05_0024",
+        "06_0144",
+        "06_0145",
+        "06_0147",
+        "06_0150",
+        "06_0153",
+        "06_0155"
+      ],
+      "n_calibration_pool": 67,
+      "n_calibration_pool_by_label": {
+        "bicycle": 26,
+        "running": 16,
+        "skateboarding": 7
+      }
+    },
+    {
+      "held_out_fold": "C",
+      "held_out_scenes": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "evaluation_videos": [
+        "02_0128",
+        "02_0161",
+        "02_0164",
+        "03_0031",
+        "03_0032",
+        "03_0033",
+        "03_0035",
+        "03_0041",
+        "03_0059",
+        "03_0060",
+        "03_0061",
+        "04_0001",
+        "04_0003",
+        "04_0004",
+        "04_0011",
+        "04_0012",
+        "04_0013",
+        "04_0046",
+        "04_0050",
+        "05_0017",
+        "05_0018",
+        "05_0019",
+        "05_0020",
+        "05_0021",
+        "05_0022",
+        "05_0023",
+        "05_0024",
+        "06_0144",
+        "06_0145",
+        "06_0147",
+        "06_0150",
+        "06_0153",
+        "06_0155"
+      ],
+      "n_eval": 33,
+      "n_eval_pilot_videos": 20,
+      "n_eval_by_label": {
+        "bicycle": 9,
+        "running": 10,
+        "skateboarding": 1
+      },
+      "calibration_pool": [
+        "01_0014",
+        "01_0015",
+        "01_0016",
+        "01_0025",
+        "01_0026",
+        "01_0027",
+        "01_0028",
+        "01_0029",
+        "01_0030",
+        "01_0051",
+        "01_0052",
+        "01_0053",
+        "01_0054",
+        "01_0055",
+        "01_0056",
+        "01_0063",
+        "01_0064",
+        "01_0073",
+        "01_0076",
+        "01_0129",
+        "01_0130",
+        "01_0131",
+        "01_0132",
+        "01_0133",
+        "01_0134",
+        "01_0135",
+        "01_0136",
+        "01_0138",
+        "01_0139",
+        "01_0140",
+        "01_0141",
+        "01_0162",
+        "01_0163",
+        "01_0177",
+        "07_0005",
+        "07_0006",
+        "07_0007",
+        "07_0009",
+        "07_0047",
+        "07_0048",
+        "07_0049",
+        "08_0044",
+        "08_0058",
+        "08_0077",
+        "08_0078",
+        "08_0079",
+        "08_0080",
+        "08_0156",
+        "08_0159",
+        "08_0178",
+        "08_0179",
+        "10_0037",
+        "10_0038",
+        "10_0042",
+        "10_0074",
+        "10_0075",
+        "11_0176",
+        "12_0142",
+        "12_0143",
+        "12_0148",
+        "12_0149",
+        "12_0151",
+        "12_0152",
+        "12_0154",
+        "12_0173",
+        "12_0174",
+        "12_0175"
+      ],
+      "n_calibration_pool": 67,
+      "n_calibration_pool_by_label": {
+        "bicycle": 28,
+        "running": 18,
+        "skateboarding": 10
+      }
+    }
+  ],
+  "membership": [
+    {
+      "id": "01_0014",
+      "video_path": "test/videos/01_0014.mp4",
+      "sha256": "740fd4bd0976f24d65e70d0516611bffa76519738532ce35401156013ca2d84e",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0015",
+      "video_path": "test/videos/01_0015.mp4",
+      "sha256": "a89cdc1e97ba3e726b4d701b4e7d0a568bb2dbd5e522c293b6f65cffe0533e7a",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0016",
+      "video_path": "test/videos/01_0016.mp4",
+      "sha256": "8f0dd251468da3bb82baab74de0a363738418ada422777319c4c9926e120a7c4",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0025",
+      "video_path": "test/videos/01_0025.mp4",
+      "sha256": "eb96bcf513a8633d3c3121d456c8ce4327a87646bd1a439729b52b59207df2cd",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0026",
+      "video_path": "test/videos/01_0026.mp4",
+      "sha256": "8a5cd514343cc33693fed8d3dad245e3cb5a6d7373a12932a3638a392aadfee8",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0027",
+      "video_path": "test/videos/01_0027.mp4",
+      "sha256": "c0f41bfd5ba095828f2060f60e5b97ae157684972645d74ed25c11de981c9da7",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0028",
+      "video_path": "test/videos/01_0028.mp4",
+      "sha256": "38da1101ff4852dd775f3344d19bb5803dd74efaf00b58701c03d175daaf32b4",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0029",
+      "video_path": "test/videos/01_0029.mp4",
+      "sha256": "cd805690ff803417ac50b10c66bbe8a2d87b23d917c9007eb07ca3e7874905f8",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0030",
+      "video_path": "test/videos/01_0030.mp4",
+      "sha256": "76c3c92399308b66ef8f5afca5a8883c3842e651319c1b61eb7e9f6780a1b71b",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0051",
+      "video_path": "test/videos/01_0051.mp4",
+      "sha256": "f108e8281acc05ca512ee778b4622089f0a71d138b90bf2fb4effb5242c65d54",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0052",
+      "video_path": "test/videos/01_0052.mp4",
+      "sha256": "18c6ce05686b5fc83ec3f639d4a9d7861c785839686835622896416a6e8cf096",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0053",
+      "video_path": "test/videos/01_0053.mp4",
+      "sha256": "8d922428e990f3a29692f84a0a2ce67673b5ede93a4d624f92fc9a451a4bb618",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0054",
+      "video_path": "test/videos/01_0054.mp4",
+      "sha256": "9c1518dcbe6ecdacc2e023b8290fc6b8fc5bc5b4dfc12920b4a74e46160776f8",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0055",
+      "video_path": "test/videos/01_0055.mp4",
+      "sha256": "6c2163b408093ba5e03c2ee7801381d3fd7f1d8db3bfb495e52b80c0357ea0ec",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0056",
+      "video_path": "test/videos/01_0056.mp4",
+      "sha256": "17974acf098533dda2d77f3a86fdd9eb82ad5cdc5dd11c5a74fd9d0798a24cce",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0063",
+      "video_path": "test/videos/01_0063.mp4",
+      "sha256": "15d2ecfaa03dda01f15fbe666353becbb3bf30ca459cff9c61aa971eb974c96a",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0064",
+      "video_path": "test/videos/01_0064.mp4",
+      "sha256": "09c5b893310b26075af0abea3597ce44f268d0997a01465a5fef37af4297877e",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0073",
+      "video_path": "test/videos/01_0073.mp4",
+      "sha256": "3d9c734d10fe9350b306129cdb67dfa68d2f307b77a09c2df15ad60c8dbad3af",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0076",
+      "video_path": "test/videos/01_0076.mp4",
+      "sha256": "b072fd88580edf197266b9a2357e81fdbef04ad1ea85a3294809a3740715c2d0",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0129",
+      "video_path": "test/videos/01_0129.mp4",
+      "sha256": "2f463a52d9b7d5469c2af31880e278cc5400c903d0f2ed905ac8444cf30bb4ff",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0130",
+      "video_path": "test/videos/01_0130.mp4",
+      "sha256": "18cfcc46f1d9f5e4253195a67c32db3e1e0f8b66c6c7b51816057f2aa0920794",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0131",
+      "video_path": "test/videos/01_0131.mp4",
+      "sha256": "e43f99d6e31d2c898594c5cee15b6758dbf0a6912857fc60ed5236182bcdd210",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0132",
+      "video_path": "test/videos/01_0132.mp4",
+      "sha256": "c7e90764bee0ad1c1e06cd6bfb279cea55c5e8fead7562ca385d3726e8aeb8fa",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0133",
+      "video_path": "test/videos/01_0133.mp4",
+      "sha256": "5c22bd40729634b3b31145ecd848f79c3709be0bc8608ad79021ec535c656972",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0134",
+      "video_path": "test/videos/01_0134.mp4",
+      "sha256": "831cee307ba02a7448eb53dd71d02a36343b623d206a3a72042cf046398026ec",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0135",
+      "video_path": "test/videos/01_0135.mp4",
+      "sha256": "71f549ffe7dcf77dda4c4a2b98d73e4c5243e0d98c1a7c36f0c1c058e05a240e",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0136",
+      "video_path": "test/videos/01_0136.mp4",
+      "sha256": "e83a98d3046e20410ccfbc02356c8301d314d2acd0457e8da0714055053d7814",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0138",
+      "video_path": "test/videos/01_0138.mp4",
+      "sha256": "0dbe84b232a366830fb6fc44e7abd4b48b959cc19875c6fa706338d328e2af3e",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0139",
+      "video_path": "test/videos/01_0139.mp4",
+      "sha256": "035dacad5eed93f1a12c10afd5d991d03a5cf830fbf5a63f5319ebf89550aff6",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0140",
+      "video_path": "test/videos/01_0140.mp4",
+      "sha256": "243f08d32b6ab60d8e6baeafa7ec946980180cfb466a56f99258f97a6df86e48",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0141",
+      "video_path": "test/videos/01_0141.mp4",
+      "sha256": "1bfa6baaadcbbb9ca04e25d6399fcb4229c7e678210df24d89af59223e0ff674",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0162",
+      "video_path": "test/videos/01_0162.mp4",
+      "sha256": "272306d9501d00e27cc5c39186df2f5052721a50b77c1861c84a79732121feee",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0163",
+      "video_path": "test/videos/01_0163.mp4",
+      "sha256": "2fc943d91ea4e786ce49bbecff4a83396f0afcdf7408c3c5de792db0404bb345",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "01_0177",
+      "video_path": "test/videos/01_0177.mp4",
+      "sha256": "06f0864abb36eea145810084bf720a973cbacb29ef2af1fb24cd5efc43c99a99",
+      "scene": "01",
+      "held_out_fold": "A",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "02_0128",
+      "video_path": "test/videos/02_0128.mp4",
+      "sha256": "89dbd0e3d270ca82b70a2c90209478dc0acdbceadbc8c8a3ff84cb2bd4936486",
+      "scene": "02",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "02_0161",
+      "video_path": "test/videos/02_0161.mp4",
+      "sha256": "c0c0f5b4c9459f806270425ba4ad71dd0205da128b61597f75b97d958b53e037",
+      "scene": "02",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "02_0164",
+      "video_path": "test/videos/02_0164.mp4",
+      "sha256": "eb6ca4e68bd159e5e0d6257fbf9fe1e886d27c7ecc868244383711c291b3b429",
+      "scene": "02",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "03_0031",
+      "video_path": "test/videos/03_0031.mp4",
+      "sha256": "f3cc7d5f65a41784baf209643d5ff7df7c6e8e6b85246f91cfd555cf8162edf7",
+      "scene": "03",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "03_0032",
+      "video_path": "test/videos/03_0032.mp4",
+      "sha256": "78702047131dae1a7ad2eea9c93da08e01bc9cebcfe20fc7519de1d5838d0b96",
+      "scene": "03",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "03_0033",
+      "video_path": "test/videos/03_0033.mp4",
+      "sha256": "06b43fb01d0368fc61390ba9415b493f22f39cc8524a30c22881ab2ab465a780",
+      "scene": "03",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "03_0035",
+      "video_path": "test/videos/03_0035.mp4",
+      "sha256": "182f13b2048f5a867284d561fcdfb0cc9105457b8731905b4a7d9a6905704ede",
+      "scene": "03",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "03_0036",
+      "video_path": "test/videos/03_0036.mp4",
+      "sha256": "da1bb75c278569a1dc13ff995dfe7707dca92f800e048eb8030caf5eb3a314fe",
+      "scene": "03",
+      "held_out_fold": null,
+      "usable": false,
+      "omit_reason": "excluded_by_11_class_protocol"
+    },
+    {
+      "id": "03_0039",
+      "video_path": "test/videos/03_0039.mp4",
+      "sha256": "2ca92cf2322064145f41e4280fca5a87f4234423a117656d194df111ec808fb2",
+      "scene": "03",
+      "held_out_fold": null,
+      "usable": false,
+      "omit_reason": "excluded_by_11_class_protocol"
+    },
+    {
+      "id": "03_0041",
+      "video_path": "test/videos/03_0041.mp4",
+      "sha256": "6fb9c6659bcd2569808c445908c5df51aefef9541f413be2ca6c53e118b73020",
+      "scene": "03",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "03_0059",
+      "video_path": "test/videos/03_0059.mp4",
+      "sha256": "206945577d4aa283e77fea116512d307925846b268dad54949045f6328f4456f",
+      "scene": "03",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "03_0060",
+      "video_path": "test/videos/03_0060.mp4",
+      "sha256": "6d5e201b829332b4f2c1682faf3f687611c4b174f34f1bc5d995b77c0774a543",
+      "scene": "03",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "03_0061",
+      "video_path": "test/videos/03_0061.mp4",
+      "sha256": "bd2393759c271a9c783490aa5ece4077e792c47738077e44658a015e3352f3bb",
+      "scene": "03",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "04_0001",
+      "video_path": "test/videos/04_0001.mp4",
+      "sha256": "7ea3bbf17886a918ca510c78a183da3e2763674b0298c603c5dbd04de794a674",
+      "scene": "04",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "04_0003",
+      "video_path": "test/videos/04_0003.mp4",
+      "sha256": "d43d750ac56ebb8acfec894da82e24137d856e362745e240eef9eddb4d2a872a",
+      "scene": "04",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "04_0004",
+      "video_path": "test/videos/04_0004.mp4",
+      "sha256": "640184f2c67f4c496a461beffd363afa34465180b0b6131545633f678b48c2af",
+      "scene": "04",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "04_0010",
+      "video_path": "test/videos/04_0010.mp4",
+      "sha256": "88b4e02355886455e61de3e6a43d45b5355f6a55182aaa511de1fb421d500365",
+      "scene": "04",
+      "held_out_fold": null,
+      "usable": false,
+      "omit_reason": "excluded_by_11_class_protocol"
+    },
+    {
+      "id": "04_0011",
+      "video_path": "test/videos/04_0011.mp4",
+      "sha256": "ae6c7caae74b6e4958d13daf72c8ecd0c0a033546211f7d1be9a192fa89416a9",
+      "scene": "04",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "04_0012",
+      "video_path": "test/videos/04_0012.mp4",
+      "sha256": "df692bba7a9cf49eab1b267ebe61fcc8fb13eef74974e8860117e52c91253f02",
+      "scene": "04",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "04_0013",
+      "video_path": "test/videos/04_0013.mp4",
+      "sha256": "7d4e4bea49f8aa100c6c0d873a2b1f4574f2ecc8ed5dc69333ffd6cad8365521",
+      "scene": "04",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "04_0046",
+      "video_path": "test/videos/04_0046.mp4",
+      "sha256": "581ae6372c804590fd7e85ffd72b3f46672c7d784620a805f500292b89a680d6",
+      "scene": "04",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "04_0050",
+      "video_path": "test/videos/04_0050.mp4",
+      "sha256": "6167f677dbf01442bbf5221068ca1f18a4d6bce7f5c6a10c5b8d25d7c956d34e",
+      "scene": "04",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "05_0017",
+      "video_path": "test/videos/05_0017.mp4",
+      "sha256": "605290399de8e5071c77c4dd5cb07271bef013134c69f598c52c93e30e691bf7",
+      "scene": "05",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "05_0018",
+      "video_path": "test/videos/05_0018.mp4",
+      "sha256": "88e6e352b82365963ce4c3cbc1bef2a388de16067c16c44ca5228f9731fb3966",
+      "scene": "05",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "05_0019",
+      "video_path": "test/videos/05_0019.mp4",
+      "sha256": "5ba4232ffa399e81cdca360f046c6eb63bc9364a90f937755a66038882c9013c",
+      "scene": "05",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "05_0020",
+      "video_path": "test/videos/05_0020.mp4",
+      "sha256": "d3ffcb641faeada7e4f976b25e9a12174876727bf843b7ed407132da8ca901fc",
+      "scene": "05",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "05_0021",
+      "video_path": "test/videos/05_0021.mp4",
+      "sha256": "a1814717d4d197e23d74cc8927e325fe1b642d196cd5ca951765919ae2749db7",
+      "scene": "05",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "05_0022",
+      "video_path": "test/videos/05_0022.mp4",
+      "sha256": "629d35a6a3acb99eb9a314c5c4533e0ff55fac36c34f13942124b00256758408",
+      "scene": "05",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "05_0023",
+      "video_path": "test/videos/05_0023.mp4",
+      "sha256": "0af7f1e2c8cb074e7361debeca00f5a2403f909379e89387c8b18d0afdc2b0c3",
+      "scene": "05",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "05_0024",
+      "video_path": "test/videos/05_0024.mp4",
+      "sha256": "f0d706a80e03e76f1d55d02af7a6811d778761c051ebdbf20583aa9632346a92",
+      "scene": "05",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "06_0144",
+      "video_path": "test/videos/06_0144.mp4",
+      "sha256": "393bb513817e5c6c24d9bf167cbed6adb539280172bfd2b701de6e6ee6baa9f4",
+      "scene": "06",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "06_0145",
+      "video_path": "test/videos/06_0145.mp4",
+      "sha256": "b614a4cea43db406911e279c8a82183cde20dfb61de641168a0c3d8abe2d5420",
+      "scene": "06",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "06_0147",
+      "video_path": "test/videos/06_0147.mp4",
+      "sha256": "31e174ad23b79449a2283b17de4e34ebb867f2d2e09cd29f62789e6402fd67b8",
+      "scene": "06",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "06_0150",
+      "video_path": "test/videos/06_0150.mp4",
+      "sha256": "0935f54a75da429448c9f9e47ae042d8d1c836364cdefc7bb544c0447ca80701",
+      "scene": "06",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "06_0153",
+      "video_path": "test/videos/06_0153.mp4",
+      "sha256": "d1e4c5825dcb57272fec64094108e41d09766e99996359291071bb4421c7bca6",
+      "scene": "06",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "06_0155",
+      "video_path": "test/videos/06_0155.mp4",
+      "sha256": "b0b9a271350bd7ff76404967d3bd9545cdea40621f538d581cf3190ce948815a",
+      "scene": "06",
+      "held_out_fold": "C",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "07_0005",
+      "video_path": "test/videos/07_0005.mp4",
+      "sha256": "922660f2944ade3571dd8d2c660aca8631e9a2eac45c3333fb01d4859a2efe73",
+      "scene": "07",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "07_0006",
+      "video_path": "test/videos/07_0006.mp4",
+      "sha256": "793292134bae54ea82a20528cf5dfda4eb6704d03e831b7e71f550214a838f70",
+      "scene": "07",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "07_0007",
+      "video_path": "test/videos/07_0007.mp4",
+      "sha256": "a0b1adf405a3855ab7c58ee0a1671c7637386b6791c6fbf08478475a78b52fcb",
+      "scene": "07",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "07_0008",
+      "video_path": "test/videos/07_0008.mp4",
+      "sha256": "9c538593812e091d8509e4c78015014bd8798491b3ce38cb05c1e945de87c0c6",
+      "scene": "07",
+      "held_out_fold": null,
+      "usable": false,
+      "omit_reason": "excluded_by_11_class_protocol"
+    },
+    {
+      "id": "07_0009",
+      "video_path": "test/videos/07_0009.mp4",
+      "sha256": "4d6c6d2cb94776145b69294191fc7d5d15e5f30eb456c7d38ce72e6ceab2dfac",
+      "scene": "07",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "07_0047",
+      "video_path": "test/videos/07_0047.mp4",
+      "sha256": "0b1b9bb4a32fd16617413a19eca94c6d38db403c1eaad84bda35d7a25a7e458b",
+      "scene": "07",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "07_0048",
+      "video_path": "test/videos/07_0048.mp4",
+      "sha256": "a93050e55ae52c16e49e2121ba00bfeece4ccf60e0e73d208dcbddfa41e1e30d",
+      "scene": "07",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "07_0049",
+      "video_path": "test/videos/07_0049.mp4",
+      "sha256": "62706a40f98875e70455ff5b96cacb6bb9254c2d15a6139b1c7b43fc2ffcdcf8",
+      "scene": "07",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "08_0044",
+      "video_path": "test/videos/08_0044.mp4",
+      "sha256": "5343f8cfc95db94045731e04c556e933b7fded9873db8000e7607d2e181363b6",
+      "scene": "08",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "08_0058",
+      "video_path": "test/videos/08_0058.mp4",
+      "sha256": "9ef348b6aab1678176c9e8a7c6aee9eeaa87decd735af58da4affc495a5b3d4f",
+      "scene": "08",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "08_0077",
+      "video_path": "test/videos/08_0077.mp4",
+      "sha256": "0d626dfa0df991a5639537976a354de65ad9ab85964afb282a9eb684ebd18547",
+      "scene": "08",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "08_0078",
+      "video_path": "test/videos/08_0078.mp4",
+      "sha256": "acd61a0621987596bd4286942860635725f4b2ce5d6754d9acd721ef9b52bc2a",
+      "scene": "08",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "08_0079",
+      "video_path": "test/videos/08_0079.mp4",
+      "sha256": "7dc75e3c0417645f5e1571481c107709985b70900ef58f0f9ad4f91a31d49476",
+      "scene": "08",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "08_0080",
+      "video_path": "test/videos/08_0080.mp4",
+      "sha256": "51f8ecd0f66530e3c9aeee90df328bf3edc0ee687a06a1a9dfed5917ba3d439e",
+      "scene": "08",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "08_0156",
+      "video_path": "test/videos/08_0156.mp4",
+      "sha256": "b53cdc3b85f1d24f4f5a2f4168f399f41fb037ea2ed60948efe7fb0922d882dc",
+      "scene": "08",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "08_0157",
+      "video_path": "test/videos/08_0157.mp4",
+      "sha256": "0c4991bff8a574fa625cc76fc3f40685dde0b6b0b1c24eea37c32e19ba693779",
+      "scene": "08",
+      "held_out_fold": null,
+      "usable": false,
+      "omit_reason": "excluded_by_11_class_protocol"
+    },
+    {
+      "id": "08_0158",
+      "video_path": "test/videos/08_0158.mp4",
+      "sha256": "9ef348b6aab1678176c9e8a7c6aee9eeaa87decd735af58da4affc495a5b3d4f",
+      "scene": "08",
+      "held_out_fold": null,
+      "usable": false,
+      "omit_reason": "duplicate_of_08_0058"
+    },
+    {
+      "id": "08_0159",
+      "video_path": "test/videos/08_0159.mp4",
+      "sha256": "8f6193f7b0daf1d09b0e260f606fabf436103713de60967d7365aa826740beac",
+      "scene": "08",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "08_0178",
+      "video_path": "test/videos/08_0178.mp4",
+      "sha256": "871eaa2de56a7d50f849f012a3bc72a3ef2ff49045cf8d9adc59e7eeeced7a53",
+      "scene": "08",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "08_0179",
+      "video_path": "test/videos/08_0179.mp4",
+      "sha256": "b46852e0f3e390bf7455d10646417b26570c4413d7f066b72ea66abb85b4a164",
+      "scene": "08",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "09_0057",
+      "video_path": "test/videos/09_0057.mp4",
+      "sha256": "ec8ed7a284fd5a99de2b30d3522885db3f30e32e89b21a92541b17d8da6f28fd",
+      "scene": "09",
+      "held_out_fold": null,
+      "usable": false,
+      "omit_reason": "excluded_by_11_class_protocol"
+    },
+    {
+      "id": "10_0037",
+      "video_path": "test/videos/10_0037.mp4",
+      "sha256": "0bbbeb8db0f6d615d613c99e289748069c45d0452093676eae2928358625b161",
+      "scene": "10",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "10_0038",
+      "video_path": "test/videos/10_0038.mp4",
+      "sha256": "38b83d45235a716e3f16a9bbec11f3322cf00ebbe1f3eb72d02170e46c118e86",
+      "scene": "10",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "10_0042",
+      "video_path": "test/videos/10_0042.mp4",
+      "sha256": "8f37bf14253a9a8573d24238cbc8e164d46dad6b6644a6997318d0de51c0b2b7",
+      "scene": "10",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "10_0074",
+      "video_path": "test/videos/10_0074.mp4",
+      "sha256": "c3fe969f839829dd111a2cf6bcd4c4cbd6395c65ac9b3e63dea72c2f10be463f",
+      "scene": "10",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "10_0075",
+      "video_path": "test/videos/10_0075.mp4",
+      "sha256": "18863333eb238b3b6f59a68926f5bf1081531ca40d06a75ef050e2c76a368e25",
+      "scene": "10",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "11_0176",
+      "video_path": "test/videos/11_0176.mp4",
+      "sha256": "2b7f0be99439a5b1304e60236d0f10e03755d07a0e6c85ea9659dfa192e56786",
+      "scene": "11",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "12_0142",
+      "video_path": "test/videos/12_0142.mp4",
+      "sha256": "64dd49f55ffff54c3f02cf263decb0fd8d8f1c725af22a8e70729abcc6f26824",
+      "scene": "12",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "12_0143",
+      "video_path": "test/videos/12_0143.mp4",
+      "sha256": "2a17a1cad1e8d0b9af54383b9f5973a17981fa0566bb7348162f841b72792c85",
+      "scene": "12",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "12_0148",
+      "video_path": "test/videos/12_0148.mp4",
+      "sha256": "1e15500e9f222b514dc598a949b67eaa563bd2224ebde8b6d9d3fcaa7cba925e",
+      "scene": "12",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "12_0149",
+      "video_path": "test/videos/12_0149.mp4",
+      "sha256": "26952820a9561cfab6731140e217258eb83f85e113d253a620a9f8824bfe1e9c",
+      "scene": "12",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "12_0151",
+      "video_path": "test/videos/12_0151.mp4",
+      "sha256": "9099b6f2fd6e485fcb9ccfc22ab5fee5863493153b355c610243446211d3fdaf",
+      "scene": "12",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "12_0152",
+      "video_path": "test/videos/12_0152.mp4",
+      "sha256": "853994a0ce67146c870a933c3699cd167da5e59ca4c3553b0de1a226307a4e80",
+      "scene": "12",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "12_0154",
+      "video_path": "test/videos/12_0154.mp4",
+      "sha256": "7c68a91b8fee0827bde39f702b61f8d6a35ff3c7eac01953ff57e8b9ff1da574",
+      "scene": "12",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "12_0173",
+      "video_path": "test/videos/12_0173.mp4",
+      "sha256": "502c21867725b5720c06a96a248a411dc0c01bdd845fbd568f45ea745ab4fd1d",
+      "scene": "12",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "12_0174",
+      "video_path": "test/videos/12_0174.mp4",
+      "sha256": "cc028f5c092336ca27a90c5e1a1fdb56dd2226d281db5e9d3b88f81d97b06e51",
+      "scene": "12",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    },
+    {
+      "id": "12_0175",
+      "video_path": "test/videos/12_0175.mp4",
+      "sha256": "3639cba54a4ffce73bcca2e609b9b5a99f9302788fbe5197a409814aa540847b",
+      "scene": "12",
+      "held_out_fold": "B",
+      "usable": true,
+      "omit_reason": null
+    }
+  ],
+  "review_suggestions": {
+    "fps": 4,
+    "unit": "one subject, two sampled frames; no semantic labels",
+    "n_objects": 100,
+    "n_candidate_rows": 289,
+    "n_unique_video_pairs": 259,
+    "n_per_group": {
+      "A": {
+        "bicycle": {
+          "subjects": 20,
+          "candidates": 60
+        },
+        "running": {
+          "subjects": 8,
+          "candidates": 24
+        },
+        "skateboarding": {
+          "subjects": 7,
+          "candidates": 21
+        }
+      },
+      "B": {
+        "bicycle": {
+          "subjects": 15,
+          "candidates": 45
+        },
+        "running": {
+          "subjects": 15,
+          "candidates": 40
+        },
+        "skateboarding": {
+          "subjects": 4,
+          "candidates": 12
+        }
+      },
+      "C": {
+        "bicycle": {
+          "subjects": 12,
+          "candidates": 36
+        },
+        "running": {
+          "subjects": 18,
+          "candidates": 48
+        },
+        "skateboarding": {
+          "subjects": 1,
+          "candidates": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校园视频异常检测 · 逐片对照</title>
+<style>
+:root{--ink:#182f3a;--dim:#546b78;--teal:#006857;--paper:#fff;--rule:#dbe4e5;--mint:#d9f3eb;--red:#ae3d15}*{box-sizing:border-box}
+body{background:#f2f6f6;color:var(--ink);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1370px;margin:0 auto;padding:26px 3vw 55px}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:19px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.5vw,34px);letter-spacing:-.04em}h2{font-size:20px}h3{font-size:16px}
+.tag{font-size:12px;letter-spacing:.07em;color:var(--teal);font-weight:700}
+.muted,small{color:var(--dim);font-size:13px}section,article{background:white;border:1px solid var(--rule);border-radius:13px;padding:19px 22px;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:11px;flex-wrap:wrap}.space{justify-content:space-between}
+select,button{font:inherit;background:white;color:inherit;padding:5px 10px;border:1px solid #c4d3d6;border-radius:7px;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal)}button:disabled{cursor:auto;opacity:.45}
+input{accent-color:var(--teal)}
+.scroller{overflow:auto;margin:10px 0}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}
+td,th{padding:6px 12px;border-bottom:1px solid #edf0f0}
+th{font-size:13px;color:var(--dim);font-weight:600;background:#f2f6f6}
+td:first-child,th:first-child{text-align:left}
+tr.current{background:#edf9f5;box-shadow:inset 3px 0 var(--teal)}
+td button{background:transparent;padding:0;color:var(--teal);border:0;font-weight:650}
+td.best{font-weight:750;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+article{padding:15px;overflow-wrap:anywhere}
+.chip{display:inline-block;color:#0a635a;background:var(--mint);font-size:13px;font-weight:650;padding:1px 8px;margin:2px 3px 2px 0;border-radius:5px}
+.warn{color:var(--red);background:#fff1eb}
+.gray{background:#edf1f4;color:#455863}
+.panel{background:#f2f6f6;border-radius:8px;padding:11px 14px;margin-top:13px}
+.figure{position:relative;aspect-ratio:856/480;overflow:hidden;background:#152431;border-radius:8px;margin:12px 0}
+img,canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+.person{border-top:1px solid var(--rule);margin-top:10px;padding-top:10px}
+details{margin-top:10px}summary{color:var(--teal);cursor:pointer;font-weight:600}
+pre{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;background:#f3f6f6;padding:14px}
+#pick{font-weight:650;font-variant-numeric:tabular-nums}
+#ref p{margin-top:6px}.bar{display:inline-block;position:relative;background:#e1eceb;height:7px;width:70px;border-radius:5px;margin-right:8px;vertical-align:middle;overflow:hidden}
+.bar i{display:block;background:#349a88;height:7px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:17px 10px}section,article{padding:13px}td,th{padding:6px 9px}.bar{display:none}}
+</style>
+<main>
+<header><div><div class="tag">SHANGHAITECH CAMPUS　/　QWEN3-VL-8B</div>
+<h1>完整视频异常检测对照</h1><p class="muted">原始测试集 107 段 · 三折按场景留出 · 100 段计分 · 145 个主体 · 156 个主体与行为配对</p></div>
+<div class="muted">4 FPS　/　27 × 15 PMV　/　V5<br>12 个语义方向　·　每两帧独立选取</div></header>
+<section>
+<div class="row space"><h2>九种设置的检测表现</h2><select id="subset" aria-label="统计分组"></select></div>
+<div id="scores" class="scroller"></div>
+<p class="muted">点击方法名可切换右侧预测。类别全对要求整段标签集合完全一致。对象按主体与类别配对，严格匹配需外观或车体特征与路线等证据，宽松匹配另计可能对象。人数上限只对齐每类人数。预填充为单条均值，不含编码与生成。</p>
+<details><summary>查看 11 类行为和 6 类区域的完整对照</summary>
+<p class="muted">以下两张表始终使用全部计分视频。类别列为 F1。区域覆盖率是已选网格与初标框的面积交集占框面积的比例，先在各视频内平均，再按视频平均。</p>
+<div class="scroller" id="classes"></div><div class="scroller" id="regions"></div></details>
+</section>
+<section id="control"><div class="row space"><h2>逐片核对</h2><div class="row"><button id="prev">上一段</button><select id="pick" aria-label="视频"></select><button id="next">下一段</button><span id="count" class="muted"></span></div></div>
+<div class="row" style="margin:12px 0"><select id="filter" aria-label="样本筛选"></select><select id="lab" aria-label="真实类别"></select>
+<select id="fr" aria-label="显示帧"><option value="0">帧对中的第一帧</option><option value="1">帧对中的第二帧</option></select>
+<label><input id="mask" type="checkbox" checked>压暗未保留的网格</label></div>
+<div class="panel" id="ref"></div>
+</section>
+<div id="compare" class="grid">
+<article><div class="row space"><select id="ma" aria-label="左侧方法"></select><span id="ca" class="muted"></span></div><div class="figure"><img id="ia" alt="左侧参考帧"><canvas id="xa" width="864" height="480"></canvas></div><div id="aa"></div></article>
+<article><div class="row space"><select id="mb" aria-label="右侧方法"></select><span id="cb" class="muted"></span></div><div class="figure"><img id="ib" alt="右侧参考帧"><canvas id="xb" width="864" height="480"></canvas></div><div id="ab"></div></article>
+</div>
+<p class="muted">整段输出均使用完整采样序列。可按参考主体切换最接近其代表帧的一对真实画面，无参考主体时展示中间帧对。压暗区域为实际删除的位置。每个位置的特征也可能包含周边信息。匹配来自 AI 对照既有参考描述的复核，问号表示证据有限。重复匹配同一主体的同一行为最多计一次。</p>
+</main>
+<script>
+const D=/*DATA*/;
+const $=k=>document.getElementById(k),esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const cn=['骑自行车','跑步','滑滑板','跳跃','汽车行驶','打斗','骑摩托车','摔倒','抛掷物品','推婴儿车','推拉手推货车'];
+const nm=t=>cn[D.labels.indexOf(t)]||t;
+const title=m=>m==='full'?'不压缩':({semantic:'语义',norm:'范数',random:'随机',uniform:'等距'})[m.split('_')[0]]+' '+(m.endsWith('101')?'25%':'50%');
+const opts=(id,pairs)=>$(id).innerHTML=pairs.map(([v,n])=>'<option value="'+esc(v)+'">'+esc(n)+'</option>').join('');
+const chip=(s,c='')=>'<span class="chip '+c+'">'+esc(s)+'</span>',tag=(a,gt)=>a.length?a.map(t=>chip(nm(t),gt&&!gt.includes(t)?'warn':'')).join(''):chip('空数组','gray');
+const fixed=x=>(+x).toFixed(3),table=(h,rs)=>'<table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rs.join('')+'</tbody></table>';
+const bar=x=>'<span class="bar"><i style="width:'+100*x+'%"></i></span>'+fixed(x);
+function summary(){
+ const rows=D.summary.filter(r=>r.subset===$('subset').value);
+ const td=(r,k,b=false)=>'<td class="'+(+r[k]===Math.max(...rows.map(a=>+a[k]))?'best':'')+'">'+(b?bar(r[k]):fixed(r[k]))+'</td>';
+ $('scores').innerHTML=table(['方法','类别全对','类别微 F1','类别宏 F1','严格对象 F1','宽松对象 F1','人数上限','预填充 / 秒'],rows.map(r=>
+ '<tr class="'+(r.method===$('mb').value?'current':'')+'"><td><button data-method="'+r.method+'">'+title(r.method)+'</button></td><td>'+r.exact+' / '+r.n+'</td>'+td(r,'category_f1',true)+td(r,'category_macro_f1')+td(r,'strict_f1',true)+td(r,'inclusive_f1')+td(r,'count_f1')+'<td>'+fixed(r.prefill_s_mean)+'</td></tr>'));
+ $('scores').querySelectorAll('button').forEach(q=>q.onclick=()=>{$('mb').value=q.dataset.method;summary();update();$('control').scrollIntoView({behavior:'smooth'})});
+}
+function details(){
+ $('classes').innerHTML=table(['类别','段数',...D.methods.map(title)],D.labels.map(l=>{
+  const a=D.perclass.filter(r=>r.label===l);return '<tr><td>'+nm(l)+'</td><td>'+a[0].gt+'</td>'+a.map(x=>'<td>'+fixed(x.category_f1)+'</td>').join('')+'</tr>'}));
+ const reg=[...new Set(D.coverage.map(r=>r.region))];
+ $('regions').innerHTML=table(['区域','帧对数',...D.methods.map(title)],reg.map(l=>{
+  const a=D.coverage.filter(r=>r.region===l);return '<tr><td>'+esc(l)+'</td><td>'+a[0].pairs+'</td>'+a.map(x=>'<td>'+(100*x.coverage).toFixed(1)+'%</td>').join('')+'</tr>'}));
+}
+function draw(s,v,i){
+ let m=$('m'+s).value,q=v.answers[m],gt=v.ref.usable?v.ref.labels:null;
+ $('i'+s).src='data:image/jpeg;base64,'+v.images[i];
+ let ctx=$('x'+s).getContext('2d');ctx.clearRect(0,0,864,480);
+ if($('mask').checked&&m!=='full'){
+   let keep=new Set(q.mask[Math.floor(i/2)]);ctx.fillStyle='rgba(5,17,27,.78)';
+   for(let j=0;j<405;j++)if(!keep.has(j))ctx.fillRect(j%27*32,Math.floor(j/27)*32,32,32);
+ }
+ $('c'+s).textContent='全片保留 '+q.kept.toLocaleString()+' / '+q.total.toLocaleString();
+ let stat=gt?chip(q.exact==='1'?'类别全对':'类别有误',q.exact==='1'?'':'warn')+chip('严格匹配 '+q.strict+' / '+q.count,'gray'):chip('不计分','gray');
+ $('a'+s).innerHTML='<div class="row space"><h3>'+tag(q.labels,gt)+'</h3><div>'+stat+'</div></div>'+
+ (q.valid?(q.ok?'':'<p class="muted">结构或标签对应有异常</p>'):chip('输出未能完整解析','warn'))+
+ q.actors.map((a,n)=>'<div class="person">'+(gt?chip(a.match==='-'?'未对应':a.match,a.match==='-'?'warn':a.match[0]==='?'?'gray':''):'')+tag(a.labels,gt)+'<b>'+esc(a.desc)+'</b><p>'+esc(a.detail)+'</p><p class="muted">'+esc(a.reason)+'</p></div>').join('')+
+ '<details><summary>原始回答</summary><pre>'+esc(q.raw)+'</pre></details>';
+}
+function show(){
+ let el=$('pick'),v=D.videos[el.value],i=+$('fr').value;
+ $('count').textContent=(el.selectedIndex+1)+' / '+el.length;
+ $('prev').disabled=el.selectedIndex<=0;$('next').disabled=el.selectedIndex+1>=el.length;
+ $('compare').hidden=!v;$('compare').style.display=v?'grid':'none';
+ if(!v){$('ref').textContent='当前筛选没有匹配的视频。';return}
+ if($('fr').dataset.forVideo!==el.value){
+   opts('fr',v.frames.map((f,j)=>[String(j),v.pair_names[j]+' · 第 '+f+' 帧']));
+   $('fr').dataset.forVideo=el.value;i=0;
+ }
+ const r=v.ref;
+ $('ref').innerHTML='<div class="row space"><h3>'+esc(el.value)+'　'+(r.usable?tag(r.labels):chip(r.reason.startsWith('duplicate')?'重复视频，未计分':'协议排除，未计分','gray'))+'</h3><span class="muted">第 '+v.frames[i]+' 帧（从 0 起） · '+(r.fold?'留出组 '+r.fold:'补充样本')+'</span></div>'+
+ Object.entries(r.actors).map(([id,a])=>'<p><b>'+esc(id)+'</b>　'+tag(a.labels)+esc(a.desc)+' <span class="muted">'+esc(a.route)+'</span></p>').join('');
+ draw('a',v,i);draw('b',v,i);
+}
+function update(){
+ let old=$('pick').value;let ids=Object.keys(D.videos).filter(k=>{
+ const v=D.videos[k],r=v.ref,a=v.answers[$('ma').value],b=v.answers[$('mb').value],l=$('lab').value,f=$('filter').value;
+ if(l&& !r.labels.includes(l))return false;
+ if(f==='supp')return !r.usable;
+ if(!r.usable)return false;
+ return f==='all'||f==='multi'&&Object.keys(r.actors).length>1||f==='lose'&&a.exact==='1'&&b.exact==='0'||f==='gain'&&b.exact==='1'&&a.exact==='0'||f==='miss'&&b.exact==='1'&&+b.strict<+b.count||f==='different'&&+a.strict!==+b.strict||f==='bad'&&(!a.ok||!b.ok);
+ });
+ opts('pick',ids.map(v=>[v,v]));if(ids.includes(old))$('pick').value=old;show();
+}
+opts('subset',[['all','全部 100 段'],['new96','去掉试跑的 4 段'],['all_methods_parseable','九种设置均可解析'],['multiple_people_or_vehicles','多主体'],['single_actor','单主体'],['A','留出组 A'],['B','留出组 B'],['C','留出组 C']]);
+opts('filter',[['all','全部计分视频'],['multi','多个异常主体'],['lose','左侧类别全对，右侧有误'],['gain','右侧类别全对，左侧有误'],['miss','右侧类别全对但对象有漏检'],['different','两侧匹配对象数不同'],['bad','存在格式问题'],['supp','未计分的 7 段']]);
+opts('lab',[['','所有真实类别'],...D.labels.map(l=>[l,nm(l)])]);
+for(let x of ['ma','mb'])opts(x,D.methods.map(m=>[m,title(m)]));
+$('mb').value='semantic_101';$('subset').onchange=summary;
+for(let k of ['filter','lab','ma','mb'])$(k).onchange=()=>{summary();update()};
+for(let k of ['pick','fr','mask'])$(k).onchange=show;
+for(let k of ['prev','next'])$(k).onclick=()=>{$('pick').selectedIndex+=k==='prev'?-1:1;show()};
+summary();details();update();
+</script></html>
